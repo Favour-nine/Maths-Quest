@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class games</title>
+<meta name="claude:search" content="A hub of classroom starter games for the board: Weaver word ladders, a sentence builder where each player adds a word, a memory chain (I went to the supermarket and I bought…), charades, a describe-it game like Taboo, Just a Minute and a Countdown numbers round. Students can scan a QR code to join on their phones, get a player number and speak their word when it is their turn. Big friendly tiles, timers, team scores and sounds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* Class games hub: college palette, Fredoka, blobby cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#18171d);--ink:light-dark(#141414,#f4f1ea);--soft:light-dark(#f3f3f5,#26252d);--line:light-dark(#d8dade,#3a3942);
+--y:#F4D35E;--p:#F491B4;--g:#7BB342;--lg:#CBE368;--b:#8FCDEC;--r:#BB4430;--k:#141414}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+.btn{min-height:46px;border:0;border-radius:999px;padding:9px 18px;font-weight:600;font-size:17px;background:var(--soft);color:var(--ink);display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.red{background:var(--r);color:#fff}.btn.green{background:var(--g);color:#fff}.btn.dark{background:var(--ink);color:var(--bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.main{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px) 28px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;align-items:start}
+.stage{border-radius:40px 52px 44px 56px/50px 40px 56px 44px;padding:22px 22px 26px;color:var(--k);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.panel{display:flex;flex-direction:column;gap:14px}
+.box{background:var(--soft);border-radius:28px 36px 30px 40px;padding:14px 18px}
+.box h2{margin:0 0 8px;font-size:20px}
+.box select,.box input[type=text],.box input:not([type]),.box textarea{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:17px;padding:6px 12px}
+.box .btn{background:var(--bg);box-shadow:0 0 0 2px var(--line) inset}
+.box .btn.red{background:var(--r);color:#fff;box-shadow:none}.box .btn.green{background:var(--g);color:#fff;box-shadow:none}
+.pill{background:#fff;color:var(--k);border-radius:999px;padding:4px 14px;font-weight:600;font-size:16px}
+.pill b{color:var(--r)}
+.note{font-size:14px;opacity:.8;margin:6px 0 0}
+.big{font-size:clamp(28px,4.2vw,46px);font-weight:700;line-height:1.15}
+.turn{background:var(--k);color:#fff;border-radius:999px;padding:6px 20px;font-weight:700;font-size:22px}
+.clock{font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.clock.end{color:var(--r)}
+.tmr{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tmr .row{justify-content:center}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:20px;font-weight:700;box-shadow:0 0 0 2px var(--line) inset}
+.stepper output{min-width:2ch;text-align:center;font-size:22px;font-weight:700}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.team{border-radius:20px;padding:8px 10px;color:var(--k);text-align:center}
+.team input{width:100%;border:0;background:transparent;text-align:center;font-weight:700;font-size:17px;color:inherit}
+.team .sc{font-size:34px;font-weight:700;line-height:1.1}
+.team .row{justify-content:center;gap:6px}
+.team button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.75);color:var(--k);font-weight:700;font-size:18px}
+.team.now{outline:4px solid var(--ink);outline-offset:2px}
+@media (max-width:900px){.main{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px max(4vw,16px) 4px;max-width:1240px;margin:0 auto}
+h1{margin:0;font-size:clamp(32px,4.4vw,48px);line-height:1.05;font-weight:700}
+.sub{margin:2px 0 0;font-size:17px}
+.phonechip{background:var(--b);color:var(--k)}
+.phonechip b{background:var(--k);color:#fff;border-radius:999px;padding:0 8px;margin-left:2px}
+nav.games{max-width:1240px;margin:8px auto 0;padding:0 max(4vw,16px);display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+nav.games button{flex:none;scroll-snap-align:start;min-height:50px;border:0;border-radius:30px 40px 34px 44px/40px 30px 44px 34px;padding:8px 18px;font-weight:700;font-size:18px;background:var(--soft);color:var(--ink);display:flex;align-items:center;gap:8px}
+nav.games button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+</style>
+<div class="hub">
+<header>
+  <div><h1>Class games</h1><p class="sub" id="gameSub">Pick a game. Students can join on their phones.</p></div>
+  <div class="row">
+    <button type="button" class="btn phonechip" id="phonesBtn"><i class="fa-solid fa-mobile-screen-button"></i> Phones <b id="phoneCount">0</b></button>
+    <button type="button" class="btn" id="sfxBtn"><i class="fa-solid fa-volume-high"></i> Sound on</button>
+  </div>
+</header>
+<nav class="games" role="tablist" aria-label="Games">
+  <button type="button" role="tab" data-g="weaver"><i class="fa-solid fa-shuffle"></i> Weaver</button>
+  <button type="button" role="tab" data-g="sentence"><i class="fa-solid fa-comment-dots"></i> Sentence builder</button>
+  <button type="button" role="tab" data-g="memory"><i class="fa-solid fa-cart-shopping"></i> Memory chain</button>
+  <button type="button" role="tab" data-g="charades"><i class="fa-solid fa-masks-theater"></i> Charades</button>
+  <button type="button" role="tab" data-g="describe"><i class="fa-solid fa-ban"></i> Describe it</button>
+  <button type="button" role="tab" data-g="minute"><i class="fa-solid fa-stopwatch"></i> Just a Minute</button>
+  <button type="button" role="tab" data-g="countdown"><i class="fa-solid fa-calculator"></i> Countdown</button>
+</nav>
+
+<!-- ===================== PHONES OVERLAY ===================== -->
+<style>
+.over{position:fixed;inset:0;background:rgba(20,20,20,.55);display:grid;place-items:center;z-index:30;padding:16px}
+.sheet{background:var(--bg);color:var(--ink);border-radius:36px;padding:22px 26px;max-width:880px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;position:relative}
+.qr{background:#fff;border-radius:20px;padding:12px;width:min(320px,70vw)}
+.qr svg{display:block;width:100%;height:auto}
+.qrph{aspect-ratio:1;display:grid;place-items:center;text-align:center;color:#141414;font-weight:600;padding:16px}
+.code{font-size:15px;word-break:break-all;opacity:.85;margin-top:6px}
+.plist{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.plist li{background:var(--soft);border-radius:16px;padding:6px 10px;display:flex;align-items:center;gap:8px}
+.plist .n{background:var(--y);color:var(--k);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:700;flex:none}
+.plist .off{opacity:.45}
+.plist button{margin-left:auto;border:0;background:none;color:var(--ink);opacity:.6;width:32px;height:32px}
+.x{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:20px}
+.warn{background:#fff4d6;color:#141414;border-radius:16px;padding:10px 14px;font-size:15px}
+@media (max-width:700px){.sheet{grid-template-columns:1fr}}
+</style>
+<div class="over" id="phoneOver" hidden role="dialog" aria-modal="true" aria-labelledby="poT">
+  <div class="sheet">
+    <button type="button" class="x" id="poClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div><div class="qr" id="qrBox"><div class="qrph" id="qrMsg">Press <b>&nbsp;Let phones join&nbsp;</b> to show the QR code</div></div><div class="code" id="joinLink"></div></div>
+    <div>
+      <h2 id="poT" style="margin:0 0 6px;font-size:28px">Join on your phone</h2>
+      <p style="margin:0 0 10px">Scan the QR code with your phone camera. Each phone gets a player number. When it is your turn, your phone lights up and you can speak your answer.</p>
+      <div class="row"><button type="button" class="btn green" id="phoneStart"><i class="fa-solid fa-qrcode"></i> Let phones join</button><button type="button" class="btn" id="phoneStop" hidden><i class="fa-solid fa-power-off"></i> Stop</button></div>
+      <p class="warn" id="phoneWarn" hidden></p>
+      <h3 style="margin:14px 0 0">Players <span id="pCount2"></span></h3>
+      <ul class="plist" id="plist"><li style="grid-column:1/-1;background:none;padding:0;opacity:.75">No phones yet.</li></ul>
+      <div class="row"><button type="button" class="btn" id="clearPlayers"><i class="fa-solid fa-broom"></i> Clear players</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== WEAVER ===================== -->
+<style>
+#g-weaver .stage{background:var(--y)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.word{display:flex;gap:8px;align-items:center;position:relative}
+.t{width:clamp(46px,7vw,64px);height:clamp(46px,7vw,64px);border-radius:12px;display:grid;place-items:center;font-size:clamp(26px,4vw,38px);font-weight:700;text-transform:uppercase;background:#fff;color:var(--k);border:3px solid transparent}
+.t.hit{background:var(--g);color:#fff}
+.t.cur{border-color:var(--k);background:#fffdf3}
+.t.empty{background:rgba(255,255,255,.55)}
+.word.start .t,.word.end .t{box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.word .lbl{position:absolute;right:calc(100% + 10px);font-size:14px;font-weight:700;color:var(--k);white-space:nowrap}
+.arrow{color:rgba(20,20,20,.45);font-size:14px;line-height:1}
+.word.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.word.pop .t{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.msg{min-height:30px;font-weight:600;font-size:18px;color:var(--k)}
+.msg.bad{color:#8a1f10}
+.kb{display:flex;flex-direction:column;gap:6px;margin-top:4px;width:min(100%,560px)}
+.kr{display:flex;gap:5px;justify-content:center}
+.k{flex:1;max-width:46px;height:52px;border:0;border-radius:10px;background:#fff;color:var(--k);font-weight:700;font-size:18px;text-transform:uppercase}
+.k.wide{max-width:84px;flex:1.6;font-size:15px}
+.sol{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sol span{background:var(--g);color:#fff;border-radius:8px;padding:3px 10px;font-weight:700;text-transform:uppercase}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+@media (max-width:900px){.word .lbl{display:none}}
+@media (max-width:600px){.k{height:46px;font-size:16px}.k.wide{font-size:12px}}
+</style>
+<section id="g-weaver" class="game" hidden>
+<div class="main">
+  <div class="stage" aria-label="Word ladder">
+    <div class="meta"><span class="pill" id="wvName"></span><span class="pill">Moves: <b id="wvMoves">0</b></span><span class="pill">Best possible: <b id="wvPar">0</b></span></div>
+    <div id="wvLadder" style="display:flex;flex-direction:column;align-items:center;gap:6px"></div>
+    <div class="msg" id="wvMsg" aria-live="polite"></div>
+    <div class="kb" id="wvKb" aria-label="On-screen keyboard"></div>
+  </div>
+  <div class="panel">
+    <div class="box"><h2>How to play</h2><p style="margin:0">Change <b>one letter</b> at a time. Every step must be a real word. Reach the target in as few moves as you can. Green letters already match the target.</p></div>
+    <div class="box"><h2>Puzzle</h2><select id="wvPick" aria-label="Choose a puzzle"></select>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn" id="wvPrev"><i class="fa-solid fa-arrow-left"></i> Previous</button><button type="button" class="btn" id="wvNext">Next <i class="fa-solid fa-arrow-right"></i></button><button type="button" class="btn" id="wvRand"><i class="fa-solid fa-shuffle"></i> Random</button></div></div>
+    <div class="box"><h2>Help</h2>
+      <div class="row"><button type="button" class="btn red" id="wvHint"><i class="fa-solid fa-lightbulb"></i> Hint</button><button type="button" class="btn" id="wvUndo"><i class="fa-solid fa-rotate-left"></i> Undo</button><button type="button" class="btn" id="wvReset"><i class="fa-solid fa-broom"></i> Start again</button></div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn" id="wvShow"><i class="fa-solid fa-eye"></i> Show a best solution</button></div>
+      <div class="sol" id="wvSol" hidden></div></div>
+    <div class="box"><h2>Starter timer</h2><div id="wvTimer"></div></div>
+    <div class="box"><h2>Make your own</h2>
+      <div class="two"><input id="wvA" maxlength="5" aria-label="Start word" placeholder="Start" style="text-transform:uppercase"><input id="wvB" maxlength="5" aria-label="Target word" placeholder="Target" style="text-transform:uppercase"></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="btn" id="wvGo"><i class="fa-solid fa-wand-magic-sparkles"></i> Make puzzle</button></div>
+      <p class="note" id="wvCMsg">Two words with the same number of letters (4 or 5).</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== SENTENCE BUILDER ===================== -->
+<style>
+#g-sentence .stage{background:var(--b)}
+.sent{background:#fff;border-radius:28px;padding:22px;min-height:180px;width:100%;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;justify-content:center}
+.sent span{font-size:clamp(26px,3.6vw,40px);font-weight:700;background:var(--soft);color:var(--k);border-radius:14px;padding:4px 14px;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.sent span.last{background:var(--y)}
+.sent .ph{background:none;font-weight:500;opacity:.55;animation:none;font-size:24px}
+.sent span small{display:block;font-size:12px;font-weight:600;opacity:.6}
+.hist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.hist li{background:var(--bg);border-radius:14px;padding:6px 12px}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%}
+.addrow input{min-height:52px;border:3px solid var(--k);border-radius:16px;font-size:22px;padding:6px 14px;background:#fff;color:var(--k)}
+.heard{background:rgba(255,255,255,.8);border-radius:16px;padding:6px 14px;font-weight:600}
+.addrow.m{grid-template-columns:auto minmax(0,1fr) auto}
+.bmic{width:56px;height:52px;border-radius:16px;border:0;background:#fff;color:#BB4430;font-size:24px;box-shadow:0 0 0 3px #141414 inset}
+.bmic.on{background:#BB4430;color:#fff;animation:pulse 1s infinite}
+.bmic[hidden]{display:none}
+.live{font-size:15px;font-weight:600;color:#141414;opacity:.8;min-height:20px}
+</style>
+<section id="g-sentence" class="game" hidden>
+<div class="main">
+  <div class="stage">
+    <div class="turn" id="sbTurn">Player 1's turn</div>
+    <div class="sent" id="sbSent" aria-live="polite"></div>
+    <div class="heard" id="sbHeard" hidden></div>
+    <div class="live" id="sbLive"></div>
+    <div class="addrow m"><button type="button" class="bmic" id="sbMic" aria-label="Speak the word" title="Speak the word"><i class="fa-solid fa-microphone"></i></button><input id="sbIn" aria-label="Word to add" placeholder="Type the word they say" autocomplete="off"><button type="button" class="btn red" id="sbAdd"><i class="fa-solid fa-plus"></i> Add</button></div>
+    <div class="row" style="justify-content:center"><button type="button" class="btn" id="sbUndo" style="background:#fff;color:#141414"><i class="fa-solid fa-rotate-left"></i> Undo word</button><button type="button" class="btn" id="sbSkip" style="background:#fff;color:#141414"><i class="fa-solid fa-forward"></i> Skip turn</button><button type="button" class="btn" id="sbRead" style="background:#fff;color:#141414"><i class="fa-solid fa-volume-high"></i> Read it out</button><button type="button" class="btn green" id="sbDone"><i class="fa-solid fa-flag-checkered"></i> Finish sentence</button></div>
+  </div>
+  <div class="panel">
+    <div class="box"><h2>How to play</h2><p style="margin:0">Build a sentence together. Each player adds the next word. Keep it making sense! Press the <b>microphone</b> once and the board listens: each word said aloud is added for the next player. Example: <b>I</b> → <b>want</b> → <b>to</b> → <b>go</b> → <b>to</b> → <b>the</b> → <b>supermarket</b>.</p></div>
+    <div class="box"><h2>Settings</h2>
+      <div class="row"><span>Words per turn</span><select id="sbPer" style="width:auto"><option value="1">1 word</option><option value="2">Up to 2 words</option><option value="3">Up to 3 words</option></select></div>
+      <div class="row" style="margin-top:10px"><span>Players without phones</span><div class="stepper seats"></div></div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn" id="sbStarter"><i class="fa-solid fa-dice"></i> Give us a starter</button><button type="button" class="btn" id="sbNew"><i class="fa-solid fa-broom"></i> New game</button></div>
+    </div>
+    <div class="box"><h2>Finished sentences</h2><ol class="hist" id="sbHist"><li style="opacity:.7">None yet.</li></ol></div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== MEMORY CHAIN ===================== -->
+<style>
+#g-memory .stage{background:var(--p)}
+.opener{font-size:clamp(24px,3.2vw,36px);font-weight:700;line-height:1.2;max-width:22ch}
+.letter{width:96px;height:96px;border-radius:50%;background:#fff;color:var(--k);display:grid;place-items:center;font-size:56px;font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.letter small{display:block;font-size:13px;margin-top:-34px}
+.items{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
+.items span{background:#fff;color:var(--k);border-radius:14px;padding:6px 14px;font-weight:700;font-size:22px}
+.items span i{font-style:normal;opacity:.5;font-size:14px;margin-right:6px}
+.items.hide span{background:rgba(255,255,255,.55);color:transparent;text-shadow:0 0 14px rgba(0,0,0,.45)}
+.check{background:#fff;color:var(--k);border-radius:20px;padding:10px 16px;width:100%;text-align:left}
+.check .ok{color:#2E7D32;font-weight:700}.check .no{color:var(--r);font-weight:700}
+.out{opacity:.4;text-decoration:line-through}
+.seatsline{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.seatsline span{background:rgba(255,255,255,.8);color:var(--k);border-radius:999px;padding:2px 10px;font-weight:600;font-size:15px}
+.seatsline span.now{background:var(--k);color:#fff}
+</style>
+<section id="g-memory" class="game" hidden>
+<div class="main">
+  <div class="stage">
+    <div class="turn" id="mcTurn">Player 1's turn</div>
+    <div class="row" style="justify-content:center;gap:18px"><div class="opener" id="mcOpener"></div><div class="letter" id="mcLetter" aria-label="Next letter"></div></div>
+    <div class="pill" id="mcCount">0 items so far</div>
+    <div class="items hide" id="mcItems" aria-live="polite"></div>
+    <div class="check" id="mcCheck" hidden></div>
+    <div class="live" id="mcLive"></div>
+    <div class="addrow m"><button type="button" class="bmic" id="mcMic" aria-label="Listen to the player" title="Listen to the player"><i class="fa-solid fa-microphone"></i></button><input id="mcIn" aria-label="New item" placeholder="Type their new item" autocomplete="off"><button type="button" class="btn green" id="mcYes"><i class="fa-solid fa-check"></i> Remembered</button></div>
+    <div class="row" style="justify-content:center"><button type="button" class="btn red" id="mcNo"><i class="fa-solid fa-xmark"></i> Forgot – out</button><button type="button" class="btn" id="mcPeek" style="background:#fff;color:#141414"><i class="fa-solid fa-eye"></i> Peek at list</button><button type="button" class="btn" id="mcRead" style="background:#fff;color:#141414"><i class="fa-solid fa-volume-high"></i> Read it out</button><button type="button" class="btn" id="mcUndo" style="background:#fff;color:#141414"><i class="fa-solid fa-rotate-left"></i> Undo</button></div>
+    <div class="seatsline" id="mcSeats"></div>
+  </div>
+  <div class="panel">
+    <div class="box"><h2>How to play</h2><p style="margin:0">Say the whole list so far, then add one new item. Example: “I went to the supermarket and I bought an <b>apple</b>, a <b>banana</b> and a <b>coconut</b>.” Forget one and you're out! Press the <b>microphone</b> and the board listens to each player and checks their list.</p></div>
+    <div class="box"><h2>Settings</h2>
+      <select id="mcTheme" aria-label="Theme"></select>
+      <label class="row" style="margin-top:10px"><input type="checkbox" id="mcAlpha" checked style="width:22px;height:22px"> Alphabetical order (A, B, C…)</label>
+      <div class="row" style="margin-top:10px"><span>Players without phones</span><div class="stepper seats"></div></div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn" id="mcNew"><i class="fa-solid fa-broom"></i> New game</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== CARD GAMES (charades + describe) ===================== -->
+<style>
+#g-charades .stage{background:var(--lg)}#g-describe .stage{background:var(--y)}
+.card{background:#fff;color:var(--k);border-radius:30px 40px 34px 44px/40px 30px 44px 34px;padding:24px;width:min(100%,520px);min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 0 rgba(0,0,0,.12)}
+.card .cat{font-weight:600;opacity:.7}
+.card .w{font-size:clamp(34px,5vw,56px);font-weight:700;line-height:1.05}
+.card .ban{display:flex;flex-direction:column;gap:4px}
+.card .ban span{background:#fde2de;color:#8a1f10;border-radius:999px;padding:2px 14px;font-weight:600;text-decoration:line-through}
+.card.cover{background:repeating-linear-gradient(45deg,#fff 0 14px,#f2f2f2 14px 28px)}
+.card.cover .w{font-size:28px}
+</style>
+<section id="g-charades" class="game" hidden></section>
+<section id="g-describe" class="game" hidden></section>
+
+<!-- ===================== JUST A MINUTE ===================== -->
+<style>
+#g-minute .stage{background:var(--b)}
+.rules{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.rules span{background:#fff;color:var(--k);border-radius:999px;padding:4px 14px;font-weight:600}
+.rules b{color:var(--r)}
+</style>
+<section id="g-minute" class="game" hidden>
+<div class="main">
+  <div class="stage">
+    <div class="pill">Your topic</div>
+    <div class="card"><div class="w" id="jmTopic">Press New topic</div></div>
+    <div class="rules"><span>No <b>hesitation</b></span><span>No <b>repetition</b></span><span>No <b>deviation</b></span></div>
+    <div id="jmTimer"></div>
+    <div class="row" style="justify-content:center"><button type="button" class="btn red" id="jmBuzz"><i class="fa-solid fa-hand"></i> Challenge!</button><button type="button" class="btn" id="jmNew" style="background:#fff;color:#141414"><i class="fa-solid fa-dice"></i> New topic</button></div>
+  </div>
+  <div class="panel">
+    <div class="box"><h2>How to play</h2><p style="margin:0">Talk about the topic until the timer ends without pausing (<b>hesitation</b>), saying the same word twice (<b>repetition</b>) or going off topic (<b>deviation</b>). Anyone can press <b>Challenge!</b> If the challenge is right, they get a point and take over the topic.</p></div>
+    <div class="box"><h2>Scores</h2><div id="jmTeams"></div></div>
+  </div>
+</div>
+</section>
+
+<!-- ===================== COUNTDOWN ===================== -->
+<style>
+#g-countdown .stage{background:#1F4E8C;color:#fff}
+.target{background:#0d2a4f;color:#ffd24d;border-radius:18px;padding:6px 26px;font-size:clamp(48px,8vw,84px);font-weight:700;font-variant-numeric:tabular-nums;min-width:4ch;box-shadow:inset 0 0 0 4px #4b7bc0}
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:100%}
+.nums span{background:#fff;color:#0d2a4f;border-radius:14px;height:clamp(56px,8vw,80px);display:grid;place-items:center;font-size:clamp(26px,4vw,40px);font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.nums span.blank{background:rgba(255,255,255,.25);box-shadow:none}
+#g-countdown .clock{color:#fff}
+.how{background:rgba(255,255,255,.12);border-radius:18px;padding:10px 16px;text-align:left;width:100%;font-size:19px}
+</style>
+<section id="g-countdown" class="game" hidden>
+<div class="main">
+  <div class="stage">
+    <div class="pill">Target</div>
+    <div class="target" id="cdTarget">000</div>
+    <div class="nums" id="cdNums"></div>
+    <div id="cdTimer"></div>
+    <div class="how" id="cdSol" hidden></div>
+  </div>
+  <div class="panel">
+    <div class="box"><h2>How to play</h2><p style="margin:0">Use the six numbers to get as close to the target as you can. Use <b>+ − × ÷</b>. Each number once at most. Whole numbers only. Closest wins!</p></div>
+    <div class="box"><h2>Pick numbers</h2><p style="margin:0 0 8px">How many big numbers (25, 50, 75, 100)?</p>
+      <div class="row" id="cdBig"></div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn red" id="cdGo"><i class="fa-solid fa-play"></i> Start round</button><button type="button" class="btn" id="cdShow"><i class="fa-solid fa-eye"></i> Show a solution</button></div>
+    </div>
+    <div class="box"><h2>Scores</h2><div id="cdTeams"></div></div>
+  </div>
+</div>
+</section>
+<footer style="max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 24px;font-size:14px;opacity:.7">Class games · Weaver words are checked against a dictionary of about 6,700 words.</footer>
+</div><!-- /hub -->
+
+<!-- ===================== PHONE CLIENT ===================== -->
+<style>
+#phoneApp{max-width:520px;margin:0 auto;padding:18px 16px 30px;display:flex;flex-direction:column;gap:14px;min-height:100vh}
+.pnum{display:flex;align-items:center;gap:14px}
+.pnum b{width:78px;height:78px;border-radius:50%;background:var(--y);color:var(--k);display:grid;place-items:center;font-size:40px;flex:none}
+.pstat{border-radius:28px;padding:18px;background:var(--soft);font-size:20px;text-align:center}
+.pstat.go{background:var(--lg);color:var(--k);animation:pop .4s}
+.pstat h2{margin:0 0 6px;font-size:30px}
+.mic{width:120px;height:120px;border-radius:50%;border:0;background:var(--r);color:#fff;font-size:48px;margin:6px auto;display:grid;place-items:center;box-shadow:0 8px 0 #7d2a1d}
+.mic.on{background:var(--g);box-shadow:0 8px 0 #3d6b1c;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+#phoneApp textarea{width:100%;min-height:90px;border:3px solid var(--ink);border-radius:18px;font-size:22px;padding:10px;background:var(--bg);color:var(--ink)}
+.secret{background:#fff;color:#141414;border-radius:28px;padding:20px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.secret .w{font-size:44px;font-weight:700;line-height:1.05}
+</style>
+<div id="phoneApp" hidden>
+  <div class="pnum"><b id="pNum">?</b><div><div style="font-weight:700;font-size:24px" id="pTitle">Joining…</div><div id="pConn" style="opacity:.75">Connecting to the board</div></div></div>
+  <label style="font-weight:600">Your first name (optional)<input id="pName" maxlength="20" style="width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px;font-size:18px;padding:6px 12px;background:var(--bg);color:var(--ink)"></label>
+  <div class="pstat" id="pStat">Waiting for the teacher to start…</div>
+  <div class="secret" id="pSecret" hidden></div>
+  <div id="pInput" hidden>
+    <button type="button" class="mic" id="pMic" aria-label="Speak"><i class="fa-solid fa-microphone"></i></button>
+    <p id="pMicNote" style="text-align:center;margin:0 0 8px">Tap the microphone and speak</p>
+    <textarea id="pText" aria-label="Your answer" placeholder="Your answer appears here. You can also type."></textarea>
+    <button type="button" class="btn red" id="pSend" style="width:100%;margin-top:10px;min-height:60px;font-size:22px"><i class="fa-solid fa-paper-plane"></i> Send</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+// ===================== SHARED =====================
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SFX=(()=>{let ctx=null,on=store.get("sfxOn2",true);
+  const ac=()=>{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A()}if(ctx.state==="suspended")ctx.resume();return ctx};
+  const tone=(f,d,type,vol,t0,to)=>{if(!on)return;const c=ac();if(!c)return;const t=c.currentTime+(t0||0),o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.2,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03)};
+  return{key(){tone(1000+Math.random()*300,.03,"square",.04)},ok(){tone(587,.1,"triangle",.2);tone(880,.16,"triangle",.2,.08)},bad(){tone(200,.3,"sawtooth",.1,0,120)},
+    hint(){tone(880,.1,"sine",.15);tone(1175,.15,"sine",.15,.08)},win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.3,"triangle",.2,i*.12))},
+    sec(){tone(950,.03,"square",.04)},tick(){tone(1400,.02,"square",.03)},alarm(){for(let i=0;i<4;i++){tone(988,.16,"square",.15,i*.36);tone(740,.16,"square",.15,i*.36+.18)}},
+    buzz(){tone(140,.45,"sawtooth",.18)},join(){tone(660,.08,"sine",.15);tone(990,.12,"sine",.15,.07)},flip(){tone(500,.06,"triangle",.12,0,900)},
+    get on(){return on},set on(v){on=!!v;store.set("sfxOn2",on)}}})();
+function speak(text){try{if(!("speechSynthesis" in window)||!text)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+
+// timer widget
+function makeTimer(root,{secs=60,presets=[30,60,90],onEnd,tickLast=10,tickAll=false}={}){
+  root.innerHTML='<div class="tmr"><div class="clock" role="timer"></div><div class="row">'+presets.map(p=>'<button type="button" class="btn" data-s="'+p+'">'+(p<60?p+" s":(p/60)+" min")+'</button>').join("")+'</div><div class="row"><button type="button" class="btn green go"><i class="fa-solid fa-play"></i> Start</button><button type="button" class="btn rs"><i class="fa-solid fa-rotate-left"></i> Reset</button></div></div>';
+  const clk=root.querySelector(".clock"),go=root.querySelector(".go");let total=secs,left=secs,endAt=0,iv=null,last=-1;
+  const draw=()=>{const s=Math.max(0,Math.ceil(left));clk.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");go.innerHTML=iv?'<i class="fa-solid fa-pause"></i> Pause':'<i class="fa-solid fa-play"></i> Start'};
+  const stop=()=>{clearInterval(iv);iv=null;draw()};
+  const start=()=>{if(iv)return;if(left<=0)left=total;clk.classList.remove("end");endAt=Date.now()+left*1000;last=Math.ceil(left);
+    iv=setInterval(()=>{left=(endAt-Date.now())/1000;if(left<=0){left=0;clearInterval(iv);iv=null;clk.classList.add("end");SFX.alarm();draw();onEnd&&onEnd();return}
+      const s=Math.ceil(left);if(s!==last){last=s;if(s<=tickLast)SFX.sec();else if(tickAll)SFX.tick()}draw()},100);draw()};
+  const reset=()=>{clearInterval(iv);iv=null;left=total;clk.classList.remove("end");draw()};
+  go.addEventListener("click",()=>iv?stop():start());root.querySelector(".rs").addEventListener("click",reset);
+  root.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{total=+b.dataset.s;reset()}));
+  draw();return{start,stop,reset,set(s){total=s;reset()},running:()=>!!iv,left:()=>left};
+}
+// team scores widget
+const TCOL=["#8FCDEC","#F491B4","#CBE368","#F4D35E"];
+function makeTeams(root,key,onChange){
+  let T=store.get(key,{names:["Team A","Team B"],sc:[0,0],cur:0});
+  const save=()=>store.set(key,T);
+  const draw=()=>{root.innerHTML='<div class="teams">'+T.names.map((n,i)=>'<div class="team'+(i===T.cur?" now":"")+'" style="background:'+TCOL[i]+'"><input data-i="'+i+'" value="'+esc(n)+'" aria-label="Team name" maxlength="16"><div class="sc">'+T.sc[i]+'</div><div class="row"><button type="button" data-m="'+i+'" aria-label="Take a point">−</button><button type="button" data-p="'+i+'" aria-label="Add a point">+</button></div></div>').join("")+'</div><div class="row" style="margin-top:8px"><button type="button" class="btn" data-addt>'+(T.names.length<4?'<i class="fa-solid fa-plus"></i> Add team':'<i class="fa-solid fa-minus"></i> Fewer teams')+'</button><button type="button" class="btn" data-zero><i class="fa-solid fa-rotate-left"></i> Reset scores</button></div>'};
+  root.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.p!=null){T.sc[+b.dataset.p]++;SFX.ok()}else if(b.dataset.m!=null){T.sc[+b.dataset.m]--}
+    else if(b.hasAttribute("data-addt")){if(T.names.length<4){T.names.push("Team "+"ABCD"[T.names.length]);T.sc.push(0)}else{T.names=T.names.slice(0,2);T.sc=T.sc.slice(0,2);T.cur=0}}
+    else if(b.hasAttribute("data-zero")){T.sc=T.sc.map(()=>0)}else return;save();draw();onChange&&onChange()});
+  root.addEventListener("input",e=>{const i=e.target.dataset.i;if(i!=null){T.names[+i]=e.target.value;save()}});
+  draw();
+  return{get:()=>T,add(i,n=1){T.sc[i]+=n;save();draw()},next(){T.cur=(T.cur+1)%T.names.length;save();draw()},setCur(i){T.cur=i;save();draw()},draw};
+}
+// shared seats (players without phones)
+const Seats={n:store.get("seats",6),subs:[],
+  bind(){document.querySelectorAll(".stepper.seats").forEach(el=>{el.innerHTML='<button type="button" data-d="-1" aria-label="Fewer players">−</button><output>'+Seats.n+'</output><button type="button" data-d="1" aria-label="More players">+</button>';
+    el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;Seats.n=Math.max(2,Math.min(40,Seats.n+ +b.dataset.d));store.set("seats",Seats.n);document.querySelectorAll(".stepper.seats output").forEach(o=>o.textContent=Seats.n);Seats.subs.forEach(f=>f())})})}};
+</script>
+
+<script>
+// ===================== PHONES (board side) =====================
+const JOIN=new URLSearchParams(location.search).get("join");
+const Phones=(()=>{
+  let peer=null,ready=false,players=store.get("pgPlayers",[]),conns=new Map(),sayFns=[],chgFns=[],viewFn=()=>({info:"Look at the board!"});
+  players.forEach(p=>p.online=false);
+  const save=()=>store.set("pgPlayers",players.map(({num,token,name})=>({num,token,name})));
+  const online=()=>players.filter(p=>p.online).sort((a,b)=>a.num-b.num);
+  const changed=()=>{$("phoneCount").textContent=online().length;renderList();chgFns.forEach(f=>f());pushAll()};
+  function renderList(){const ps=players.slice().sort((a,b)=>a.num-b.num);$("pCount2").textContent=online().length?"("+online().length+" connected)":"";
+    $("plist").innerHTML=ps.length?ps.map(p=>'<li class="'+(p.online?"":"off")+'"><span class="n">'+p.num+'</span><span>'+esc(p.name||"Player "+p.num)+(p.online?"":" (offline)")+'</span><button type="button" data-kick="'+p.num+'" aria-label="Remove player '+p.num+'"><i class="fa-solid fa-xmark"></i></button></li>').join(""):'<li style="grid-column:1/-1;background:none;padding:0;opacity:.75">No phones yet.</li>'}
+  function send(num,msg){const c=conns.get(num);if(c&&c.open){try{c.send(msg)}catch(e){}}}
+  function pushAll(){players.forEach(p=>{if(p.online)send(p.num,Object.assign({t:"view",num:p.num},viewFn(p.num)))})}
+  function warn(t){$("phoneWarn").hidden=!t;$("phoneWarn").textContent=t||""}
+  function showQR(id){const url=location.origin+location.pathname+"?join="+encodeURIComponent(id);
+    try{const q=qrcode(0,"M");q.addData(url);q.make();$("qrBox").innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true})}catch(e){$("qrBox").innerHTML='<div class="qrph">QR code could not be drawn. Use the link below.</div>'}
+    $("joinLink").textContent=url}
+  function start(){
+    if(peer)return;
+    if(typeof Peer==="undefined"){warn("Phone joining could not load here. Open the GitHub copy of this page on the board to let phones join.");return}
+    warn("");$("qrBox").innerHTML='<div class="qrph">Starting…</div>';
+    let id=store.get("pgBoardId",null);if(!id){id="bcg-games-"+Math.random().toString(36).slice(2,10);store.set("pgBoardId",id)}
+    const fail=setTimeout(()=>{if(!ready){warn("Could not reach the phone-joining service from this page. Phone mode works when this page is opened from its GitHub copy (or another normal website). You can still play every game on the board.");stop(true)}},12000);
+    try{peer=new Peer(id)}catch(e){clearTimeout(fail);warn("Phone joining is blocked on this page. Open the GitHub copy on the board to let phones join.");peer=null;return}
+    peer.on("open",pid=>{ready=true;clearTimeout(fail);store.set("pgOn",true);showQR(pid);$("phoneStart").hidden=true;$("phoneStop").hidden=false;SFX.join()});
+    peer.on("error",e=>{if(e&&e.type==="unavailable-id"){store.set("pgBoardId",null);stop(true);setTimeout(start,300);return}
+      if(!ready){clearTimeout(fail);warn("Phone joining is not available from this page ("+(e&&e.type||"error")+"). Open the GitHub copy on the board to let phones join.");stop(true)}});
+    peer.on("disconnected",()=>{if(peer&&!peer.destroyed)setTimeout(()=>{try{peer.reconnect()}catch(e){}},1500)});
+    peer.on("connection",conn=>{
+      conn.on("data",m=>handle(conn,m));
+      conn.on("close",()=>{const p=players.find(x=>conns.get(x.num)===conn);if(p){p.online=false;conns.delete(p.num);changed()}});
+    });
+  }
+  function stop(silent){try{peer&&peer.destroy()}catch(e){}peer=null;ready=false;conns.clear();players.forEach(p=>p.online=false);
+    if(!silent)store.set("pgOn",false);$("phoneStart").hidden=false;$("phoneStop").hidden=true;if(!$("phoneWarn").textContent)$("qrBox").innerHTML='<div class="qrph">Press <b>&nbsp;Let phones join&nbsp;</b> to show the QR code</div>';$("joinLink").textContent="";changed()}
+  function handle(conn,m){if(!m||typeof m!=="object")return;
+    if(m.t==="hello"&&typeof m.token==="string"){const tok=m.token.slice(0,40);let p=players.find(x=>x.token===tok);
+      if(!p){p={num:players.reduce((a,x)=>Math.max(a,x.num),0)+1,token:tok,name:""};players.push(p)}
+      if(typeof m.name==="string")p.name=m.name.slice(0,20);p.online=true;conns.set(p.num,conn);save();
+      try{conn.send({t:"welcome",num:p.num})}catch(e){}SFX.join();changed();return}
+    const p=players.find(x=>conns.get(x.num)===conn);if(!p)return;
+    if(m.t==="name"&&typeof m.name==="string"){p.name=m.name.slice(0,20);save();changed();return}
+    if(m.t==="say"&&typeof m.text==="string"){const text=m.text.replace(/\s+/g," ").trim().slice(0,300);if(text)sayFns.forEach(f=>f(p.num,text))}}
+  $("plist").addEventListener("click",e=>{const b=e.target.closest("[data-kick]");if(!b)return;const n=+b.dataset.kick;const c=conns.get(n);try{c&&c.send({t:"bye"});c&&c.close()}catch(er){}conns.delete(n);players=players.filter(p=>p.num!==n);save();changed()});
+  $("clearPlayers").addEventListener("click",()=>{conns.forEach(c=>{try{c.send({t:"bye"});c.close()}catch(e){}});conns.clear();players=[];save();changed()});
+  $("phoneStart").addEventListener("click",start);$("phoneStop").addEventListener("click",()=>stop(false));
+  $("phonesBtn").addEventListener("click",()=>{$("phoneOver").hidden=false;$("poClose").focus()});
+  $("poClose").addEventListener("click",()=>{$("phoneOver").hidden=true});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")$("phoneOver").hidden=true});
+  renderList();
+  if(!JOIN&&store.get("pgOn",false))setTimeout(start,400);
+  return{online,name:n=>{const p=players.find(x=>x.num===n);return p&&p.name?p.name:"Player "+n},onSay:f=>sayFns.push(f),onChange:f=>chgFns.push(f),setView:f=>{viewFn=f;pushAll()},push:pushAll,send};
+})();
+// turn order helper: phones if any connected, otherwise seats 1..N
+const Turn={list(){const on=Phones.online();return on.length?on.map(p=>p.num):Array.from({length:Seats.n},(_,i)=>i+1)},
+  label(n){return Phones.online().length?Phones.name(n):"Player "+n}};
+</script>
+
+<script>
+// ===================== BOARD DICTATION =====================
+const Dict=(()=>{let cap=null,on=null,sr=null,stopping=false;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const subs=[];
+  const paint=()=>subs.forEach(f=>f());
+  try{if(window.claude&&typeof claude.use==="function")claude.use("dictation").then(d=>{if(!d)return;cap=d;
+    d.onPartial(({text})=>{on&&on.partial&&on.partial(text||"")});
+    d.onFinal(({text})=>{if(on&&text&&text.trim())on.final(text.trim())});
+    d.onState(({state})=>{if(state!=="listening"&&on){const o=on;on=null;o.end&&o.end();paint()}});paint()}).catch(()=>{})}catch(e){}
+  function startSR(o){const r=new SR();r.lang="en-GB";r.interimResults=true;r.continuous=true;sr=r;stopping=false;
+    r.onresult=e=>{let part="";for(let i=e.resultIndex;i<e.results.length;i++){const res=e.results[i];if(res.isFinal){const t=res[0].transcript.trim();if(t&&on)on.final(t)}else part+=res[0].transcript}on&&on.partial&&on.partial(part)};
+    r.onend=()=>{if(on&&!stopping){try{r.start()}catch(e){}}else{const x=on;on=null;sr=null;x&&x.end&&x.end();paint()}};
+    r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){stopping=true;o.fail&&o.fail("The microphone is blocked here. Press Windows key + H to use Windows voice typing instead.")}};
+    try{r.start()}catch(e){o.fail&&o.fail("Could not start the microphone.")}}
+  return{
+    available:()=>!!cap||!!SR,
+    listening:o=>on===o,
+    sub:f=>subs.push(f),
+    toggle(o){if(on){const was=on;stop();if(was===o)return}
+      if(cap){on=o;paint();cap.start().catch(err=>{on=null;paint();o.fail&&o.fail(err&&err.message==="not_granted"?"Microphone permission was declined. Press Windows key + H for Windows voice typing.":"The microphone did not start. Try again, or press Windows key + H.")});return}
+      if(SR){on=o;paint();startSR(o);return}
+      o.fail&&o.fail("Voice input isn't available in this browser. Use Chrome or Edge, or press Windows key + H to use Windows voice typing.")},
+    stop(){if(cap&&on){const o=on;on=null;cap.stop().catch(()=>{});o.end&&o.end()}else if(sr){stopping=true;try{sr.stop()}catch(e){}on=null}paint()}}})();
+function micButton(btn,live,o){const paint=()=>{const L=Dict.listening(o);btn.classList.toggle("on",L);btn.setAttribute("aria-pressed",L);btn.innerHTML=L?'<i class="fa-solid fa-stop"></i>':'<i class="fa-solid fa-microphone"></i>'};
+  Dict.sub(paint);const e0=o.end;o.end=()=>{live.textContent="";e0&&e0();paint()};const f=o.fail;o.fail=m=>{live.textContent=m;f&&f(m);paint()};
+  btn.addEventListener("click",()=>{live.textContent=Dict.listening(o)?"":"Listening… speak now";Dict.toggle(o);paint()});paint();return o}
+</script>
+
+<script>
+// ===================== HUB (tabs) =====================
+const GAMES={weaver:"Change one letter at a time to reach the target word.",sentence:"Build a sentence one word at a time.",memory:"Remember the whole list, then add one more.",charades:"Act it out – no talking!",describe:"Describe the word without saying the banned words.",minute:"Talk for a minute without hesitation, repetition or deviation.",countdown:"Use the six numbers to reach the target."};
+const Hub={cur:null,views:{},show(g){if(!GAMES[g])g="weaver";Hub.cur=g;try{Dict.stop()}catch(e){}
+  document.querySelectorAll("section.game").forEach(s=>s.hidden=s.id!=="g-"+g);
+  document.querySelectorAll("nav.games button").forEach(b=>b.setAttribute("aria-selected",b.dataset.g===g));
+  $("gameSub").textContent=GAMES[g];store.set("hubGame",g);if(location.hash!=="#"+g)history.replaceState(null,"","#"+g);
+  Phones.setView(n=>(Hub.views[g]||(()=>({info:"Look at the board!"})))(n))}};
+document.querySelector("nav.games").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(b)Hub.show(b.dataset.g)});
+addEventListener("hashchange",()=>Hub.show(location.hash.slice(1)));
+const paintS=()=>{$("sfxBtn").innerHTML=SFX.on?'<i class="fa-solid fa-volume-high"></i> Sound on':'<i class="fa-solid fa-volume-xmark"></i> Sound off'};
+$("sfxBtn").addEventListener("click",()=>{SFX.on=!SFX.on;paintS();SFX.ok()});paintS();
+Seats.bind();
+const typing=()=>/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||"");
+</script>
+
+<script>
+// ===================== WEAVER =====================
+{
+const WV={4:"abed abet able ably abut aced aces ache achy acid acme acne acre acts adds adze aeon afar agar aged ages agog ague ahem ahoy aide aids ails aims airs airy ajar akin alas albs ales alga ally alms aloe also alto alum amen amid ammo amok amps anal anew ankh anon ante anti ants anus aped apes apex apps apse aqua arch arcs area ares aria arid arks arms army arse arts arty ashy asks asps atom atop auks aunt aura auto aver avid avow away awed awes awls awry axed axes axis axle axon ayes baas babe baby back bade bags bail bait bake bald bale ball balm band bane bang bani bank bans barb bard bare barf bark barn bars base bash bask bass bast bate bath bats baud bawl bays bead beak beam bean bear beat beau beck beds beef been beep beer bees beet begs bell belt bend bent berg berm best beta bets bevy bias bibs bide bids bier bike bile bilk bill bind bins bird bite bits blab blah bled blew blip blob bloc blog blot blow blue blur boar boas boat bobs bode body bogs boil bola bold bole boll bolt bomb bond bone bong bony boob book boom boon boor boos boot bops bore born bosh boss both bout bowl bows boys bozo brad brag bran bras brat bray bred brew brig brim brow buck buds buff bugs bulb bulk bull bump bums bung bunk buns bunt buoy burg burn burp burr burs bury bush buss bust busy buts butt buys buzz byes byte cabs cads cage cake calf call calm came camp cams cane cans cant cape caps card care carp cars cart case cash cask cast cats cave caws cede cell cent chap char chat chef chew chic chin chip chit chop chow chug chum cite city clad clam clan clap claw clay clef clew clip clit clod clog clop clot cloy club clue coal coat coax cobs cock coda code cods coed cogs coif coil coin coke cola cold cols colt coma comb come cone conk cons cook cool coon coop coos coot cope cops copy cord core cork corm corn cost cosy cote cots coup cove cowl cows crab crag cram crap craw crew crib crop crow crud crux cube cubs cuds cued cues cuff cull cult cums cunt cups curb curd cure curl curs curt cusp cuss cute cuts cyst dabs dado dads daft dais dale dame damn damp dams dank dare dark darn dart dash data date daub dawn days daze dead deaf deal dean dear debs debt deck deed deem deep deer deft defy deli dell demo dens dent deny desk dewy dial dice dick died dies diet digs dill dime dims dine ding dins dint dips dire dirk dirt disc dish disk diva dive dock docs dodo doer does doff dogs dole doll dolt dome done dons doom door dope dork dorm dory dose dote doth dots dour dove down doze drab drag dram draw dray drew drip drop drub drug drum drys dual dubs duck duct dude duds duel dues duet duff duke dull duly dumb dump dune dung dunk duns duos dupe dusk dust duty dyed dyer dyes dyke each earl earn ears ease east easy eats eave ebbs echo ecru eddy edge edgy edit eels eggs egos eked ekes elks ells elms else emir emit emos emus ends envy epic eras ergo ergs errs espy etch euro even ever eves evil ewer ewes exam exec exes exit expo eyed eyes face fact fade fads fags fail fain fair fake fall fame fang fans fare farm fart fast fate fats faun fawn faze fear feat feds feed feel fees feet fell felt fend fens fern fest feta feud fiat fibs fief fife figs file fill film find fine fink fins fire firm firs fish fist fits five fizz flab flag flak flan flap flat flaw flax flay flea fled flee flew flex flip flit floe flog flop flow flub flue flux foal foam fobs foes fogs foil fold folk fond font food fool foot fops ford fore fork form fort foul four fowl foxy frat fray free fret frog from fuck fuel full fume fund funk furl furs fury fuse fuss futz fuzz gabs gads gaff gags gain gait gala gale gall gals game gamy gang gape gaps garb gash gasp gate gave gawk gays gaze gear geed geek gees geld gels gems gene gent germ gets gift gigs gild gill gilt gins gird girl girt gist give glad glee glen glib glob glop glow glue glum glut gnat gnaw gnus goad goal goat gobs gods goes gold golf gone gong good goof gook goon goop gore gory gosh gout gown grab grad gram grew grey grid grim grin grip grit grog grow grub guff gulf gull gulp gums gunk guns guru gush gust guts guys gybe gyms gyps gyro hack haft hags hail hair hake hale half hall halo halt hams hand hang hank hard hare hark harm harp hart hash hasp hate hath hats haul have hawk haws hays haze hazy head heal heap hear heat heck heed heel heft heir held hell helm help hemp hems hens herb herd here hero hers hews hick hide hied hies high hike hill hilt hims hind hint hips hire hiss hits hive hoax hobo hobs hock hods hoed hoes hogs hold hole holy home hone honk hood hoof hook hoop hoot hope hops horn hose host hour hove howl hows hubs hued hues huff huge hugs hula hulk hull hump hums hung hunk hunt hurl hurt hush husk huts hymn hype hypo iamb ibex ibis iced ices icky icon idea ides idle idly idol iffy ilks ills imam imps inch info inks inky inns into ions iota iris irks iron isle isms itch item jabs jack jade jags jail jamb jams jape jars jaws jays jazz jeep jeer jeez jell jerk jest jets jibe jibs jigs jilt jinn jinx jive jobs jock jogs john join joke jolt josh jots jowl joys judo jugs jump junk jury just jute juts kale keel keen keep kegs kelp kens kept kerb keys khan kick kids kill kiln kilo kilt kind king kink kiss kite kith kits kiwi knee knew knit knob knot know kook labs lace lack lacy lade lads lady lags laid lain lair lake lama lamb lame lamp lams land lane lank laps lard lark lash lass last late lath lats laud lava lawn laws lays laze lazy lead leaf leak lean leap leas leek leer lees left legs leis lend lens lent less lest lets levy lewd liar lice lick lids lied lief lien lies lieu life lift like lilt lily limb lime limn limo limp limy line link lint lion lips lira lire lisp list lite live load loaf loam loan lobe lobs loci lock loco lode loft loge logo logs loin loll lone long look loom loon loop loot lope lops lord lore lorn lose loss lost lots loud lout love lows luau lube luck lugs lull lump lung lure lurk lush lust lute lynx lyre mace made mads maid mail maim main make male mall malt mama mane mans many maps mare mark mars mart mash mask mass mast mate mats matt maul maws mayo maze mead meal mean meat meek meet megs meld melt meme memo mend menu mere mesa mesh mess mete mewl mews mica mice mien miff mike mild mile milf milk mill mils mime mind mine mini mink mint minx mire miss mist mite mitt mkay moan moat mobs mock mode mods mole moll monk mono mood moon moor moos moot mope mops more morn moss most mote moth move mows much muck muff mugs mule mull mums murk muse mush musk muss must mute mutt myth nabs nags nail name nape naps narc nark nary nave navy nays near neat neck need neon nerd nest nets news newt next nibs nice nick nigh nine nips nits node nods noel noes none nook noon nope norm nose nosh nosy note noun nous nova nubs nude nuke null numb nuns nuts oafs oaks oars oath oats obey obit oboe odds odes offs ogle ogre ohms oils oily oink okay okra oleo omen omit once ones only onto onus onyx oops ooze opal open opts opus oral orbs orcs ores orgy ouch ours oust outs oval oven over ovum owed owes owls owns oxen pace pack pact pads page paid pail pain pair pale pall palm pals pane pang pans pant papa paps pare park pars part pass past pate path pats pave pawl pawn paws pays peak peal pear peas peat peck pecs peed peek peel peep peer pees pegs pelt pens pent peon peps perk perm pert peso pest pets pews pica pick pied pier pies pigs pike pile pill pimp pine ping pink pins pint pipe pips piss pita pith pits pity plan play plea plod plop plot ploy plug plum plus pock pods poem poet poke poky pole poll polo pols pomp pond pone pony pooh pool poop poor pope pops pore pork porn port pose posh post posy pots pour pout pram pray prep prey prig prim prod prof prom prop pros prow psst pubs puck puff pugs puke pull pulp puma pump punk puns punt puny pupa pups pure purl purr push puss puts putt pwns pyre quad quay quid quip quit quiz race rack racy raft raga rage rags raid rail rain rake ramp rams rang rank rant rape raps rapt rare rash rasp rate rats rave rays raze razz read real ream reap rear redo reds reed reef reek reel refs rein rely rend rent reps rest revs rhea ribs rice rich rick ride rids rife riff rift rigs rile rill rime rims rind ring rink riot ripe rips rise risk rite road roam roan roar robe robs rock rode rods roes roil role roll romp rood roof rook room root rope rose rosy rote rots rout rove rows rube rubs ruby rude rued rues ruff rugs ruin rule rump rums rune rung runs runt ruse rush rusk rust ruts sack sacs safe saga sage sago sags said sail sake saki sale salt same sand sane sang sank sans saps sari sash sass sate save saws says scab scad scam scan scar scat scow scud scum seal seam sear seas seat secs sect seed seek seem seen seep seer sees self sell semi send sent sere serf sets sewn sews sexy shad shag shah sham shed shes shim shin ship shit shod shoe shoo shop shot show shun shut sick sics side sift sigh sign silk sill silo silt sims sine sing sink sins sips sire sirs site sits size skew skid skim skin skip skis skit slab slag slam slap slat slaw slay sled slew slid slim slip slit slob sloe slog slop slot slow slue slug slum slur slut smog smug smut snag snap snip snit snob snot snow snub snug soak soap soar sobs sock soda sods sofa soft soil sold sole solo sols some song sons soon soot sops sore sort sots soul soup sour sown sows spam span spar spas spat spay spec sped spew spin spit spot spry spud spun spur stab stag star stay stem step stew stir stop stow stub stud stun subs such suck suds sued sues suet suit sulk sumo sump sums sung sunk suns sups sure surf swab swag swam swan swap swat sway swig swim swum sync tabs tack taco tact tads tags tail take talc tale talk tall tame tamp tams tang tank tans tape taps tare taro tarp tars tart task tats taut taxi teak teal team tear teas teat teed teem teen tees tell temp tend tens tent term tern test text than that thaw thee them then they thin this thou thru thud thug thus tick tics tide tidy tied tier ties tiff tile till tilt time tine ting tins tint tiny tips tire tits toad toed toes tofu toga togs toil toke told toll tomb tome toms tone tong tons tony took tool toot tops tore torn tors tort toss tote tots tour tout town tows toys tram trap tray tree trek trig trim trio trip trod trot troy true tsar tuba tube tubs tuck tuft tugs tuna tune tuns turd turf turn tush tusk tutu twee twig twin twit twos tyke type typo tyre tyro ugly ulna umps undo unit unto upon urea urge uric urns used user uses vain vale vamp vane vans vape vary vase vast vats veal veep veer veil vein veld vend vent verb very vest veto vets vial vibe vice vied vies view vile vine viol visa vise viva void vole volt vote vows wack wade wadi wads waft wage wags waif wail wait wake wale walk wall wand wane want ward ware warm warn warp wars wart wary wash wasp watt wave wavy waxy ways weak weal wean wear webs weds weed week weep weer wees weft weir weld well welt wend wens went wept were west wets wham what when whet whew whey whim whip whit whoa whom whys wick wide wife wigs wiki wild wile will wilt wily wimp wind wine wing wink wino wins wipe wire wiry wise wish wisp wist with wits wive woes woke woks wolf womb wont wood woof wool woos word wore work worm worn wove wows wrap wren writ wuss yaks yams yank yaps yard yarn yawl yawn yaws yeah year yeas yell yelp yens yeps yest yeti yews yips yoga yogi yoke yolk yore your yous yowl yuck yuks yule yups zany zaps zeal zebu zeds zero zest zeta zinc zing zips zits zone zoom zoos",5:"aback abaft abase abash abate abbey abbot abeam abets abhor abide abler abode abort about above abuse abuts abuzz abyss ached aches achoo acids acing acmes acorn acres acrid acted actor acute adage adapt added adder addle adept adieu adman admen admit adobe adopt adore adorn adult adzes aegis aeons aerie affix afire afoot afoul after again agape agate agave agent agile aglow agony agree ahead aided aides ailed aimed aired aisle alarm album alder alert algae alias alibi alien align alike alive allay alley allot allow alloy aloes aloft aloha alone along aloof aloud alpha altar alter altos alums amass amaze amber amble amend amigo amino amiss amity among amour ample amply amuse angel anger angle angry angst anime anion anise ankhs ankle annex annoy annul anode anons anted antes antic antis anvil aorta apace apart aphid aping appal apple apply apron apses apter aptly aquas arced areas arena argon argot argue arias arise armed aroma arose array arrow arses arson artsy ascot ashed ashen ashes aside asked askew aspen aspic assay asses asset aster astir atlas atoll atoms atone atria attar attic audio audit auger aught augur aunts aural auras autos avail avast avers avert avian avoid avows await awake award aware awash awful awing awoke axial axing axiom axles axons azure baaed babel babes backs bacon badge badly bagel baggy bails baits baize baked baker bakes balds baled bales balky balls balms balmy balsa banal bands bandy banes bangs banjo banks banns barbs bards bared barer bares barfs barge barks barns baron basal based baser bases basic basil basin basis basks basso baste batch bated bates bathe baths batik baton batty baulk bawdy bawls bayed bayou beach beads beady beaks beams beans beard bears beast beats beaus bebop becks beech beefs beefy beeps beers beets befit befog began begat beget begin begot begun beige being belay belch belie belle bells belly below belts bench bends bents beret bergs berms berry berth beryl beset besom besot bests betas bevel bible bicep biddy bides bidet biers bight bigot biked biker bikes bilge bilks bills billy bimbo binds binge bingo biped birch birds birth bison bitch bites blabs black blade blame bland blank blare blast blaze bleak bleat bleed bleep blend bless blimp blind bling blink blips bliss blitz bloat blobs block blocs blogs blond blood bloom blots blown blows blued bluer blues bluff blunt blurb blurs blurt blush board boars boast boats bobby boded bodes bogey boggy bogie bogus boils bolas boles bolls bolts bombs bonds boned boner bones bongo bongs bonny bonus boobs booby booed books booms boons boors boost booth boots booty booze boozy borax bored borer bores borne boron bosom bossy botch bough bound bouts bowed bowel bower bowls boxed boxer boxes bozos brace bract brads brags braid brain brake brand brash brass brats brave bravo brawl brawn brays bread break breed brews briar bribe brick bride brief brigs brims brine bring brink briny brisk broad broil broke brood brook broom broth brown brows bruin brunt brush brute bucks buddy budge buffs buggy bugle build built bulbs bulge bulgy bulks bulky bulls bully bumps bumpy bunch bungs bunks bunny bunts buoys burgs burka burly burns burnt burps burqa burro burrs burst busby buses bushy busts butch butte butts buxom buyer bylaw bytes byway cabal cabby cabin cable cacao cache cacti cadet cadge cadre caged cages cagey cairn caked cakes calls calms calve calyx camel cameo camps campy canal candy caned canes canny canoe canon canto cants caped caper capes capon carat carbs cards cared cares caret cargo carol carom carpi carps carry carts carve cased cases casks caste casts catch cater catty caulk cause caved caves cavil cawed cease cedar ceded cedes cello cells cents chafe chaff chain chair chalk champ chant chaos chaps charm chars chart chary chase chasm chats cheap cheat check cheek cheep cheer chefs chess chest chews chewy chick chide chief child chill chime chimp china chink chino chins chips chirp chits chive chock choir choke chomp chops chord chore chose chows chuck chugs chump chums chunk churl churn chute cider cigar cilia cinch circa cited cites civet civic civil clack claim clamp clams clang clank clans claps clash clasp class claws clean clear cleat clefs cleft clerk clews click cliff climb clime cling clink clips clits cloak clock clods clogs clomp clone clops close cloth clots cloud clout clove clown cloys clubs cluck clued clues clump clung clunk coach coals coast coats cobra cocci cocks cocky cocoa codas coded codes codex coeds coifs coils coins coked cokes colas colds colic colon colts comas combo combs comer comes comet comfy comic comma conch condo cones conga conic conks cooed cooks cools coons coops coots coped copes copra copse coral cords cored cores corks corms corns corny corps costs cotes couch cough could count coupe coups court coven cover coves covet covey cowed cower cowls coyer coyly cozen crabs crack craft crags cramp crams crane crank crape craps crash crass crate crave crawl craws craze crazy creak cream credo creed creek creel creep crepe crept cress crest crews cribs crick cried crier cries crime crimp crisp croak crock crone crony crook croon crops cross croup crowd crown crows crude cruel cruet crumb crush crust crypt cubed cubes cubic cubit cuffs cuing culls cults cumin cunts cupid curbs curds cured curer cures curie curio curls curly curry curse curve curvy cushy cusps cuter cutup cycle cynic cysts dacha daddy daffy daily dairy daisy dales dally dames damns damps dance dandy dared dares darns darts dated dates datum daubs daunt davit dawns dazed dazes deals dealt deans dears death debar debit debts debug debut decaf decal decay decks decor decoy decry deeds deems deeps defer deice deify deign deism deity delay delis dells delta delve demon demos demur denim dense dents depot depth derby desks deter detox deuce devil dhoti dials diary diced dices dicey dicks dicta diets digit diked dills dilly dimer dimes dimly dined diner dines dingo dings dingy dinky diode direr dirge dirks dirty disco discs disks ditch ditto ditty divan divas dived diver dives divot divvy dizzy docks dodge dodos doers doffs doggy dogie dogma doily doing doled doles dolls dolly dolts domed domes donor dooms doors doped dopes dopey dorks dorky dorms dosed doses doted dotes dotty doubt dough douse doves dowdy dowel downs downy dowry dowse doyen dozed dozen dozes drabs draft drags drain drake drama drams drank drape drawl drawn draws drays dread dream dregs dress dried drier dries drift drill drily drink drips drive droll drone drool droop drops dross drove drown drubs drugs druid drums drunk dryad dryer ducal ducat duchy ducks ducts duded dudes duels duets dukes dulls dully dummy dumps dumpy dunce dunes dungs dunks dunno duped dupes dusky dusts dusty duvet dwarf dweeb dwell dwelt dyers dying dykes eager eagle earls early earns earth eased easel eases eaten eater eaves ebbed ebony edged edger edges edict edify edits eerie egged egret eider eight eject eking elate elbow elder elect elegy elfin elide elite elope elude elves email embed ember emcee emend emery emirs emits emoji emote empty enact ended endow endue enema enemy enjoy ennui enrol ensue enter entry envoy epics epoch epoxy equal equip erase erect erode erred error erupt essay ester ether ethic ethos euros evade evens event every evict evils evoke ewers exact exalt exams excel execs exert exile exist exits expel expos extol extra exude exult fable faced faces facet facts faded fades fails faint fairs fairy faith faked faker fakes fakir falls false famed fancy fangs fanny farce fared fares farms farts fasts fatal fated fates fatty fault fauna fauns fawns faxed faxes fazed fazes fears feast feats feeds feels feign feint fells felon felts femur fence fends feral ferns ferry fests fetal fetch feted fetid fetus feuds fever fewer fiats fibre fiche fiefs field fiend fiery fifes fifth fifty fight filch filed files filet fills filly films filmy filth final finch finds fined finer fines finis finks finny fired fires firms first firth fishy fists fitly fiver fives fixed fixer fixes fizzy fjord flack flags flail flair flake flaky flame flank flaps flare flash flask flats flaws flays fleas fleck flees fleet flesh flick flied flies fling flint flips flirt flits float flock floes flogs flood floor flops flora floss flour flout flown flows flubs flues fluff fluid fluke fluky flume flung flunk flush flute flyby flyer foals foams foamy focal focus fogey foggy foils foist folds folio folks folly fonts foods fools foots foray force fords fores forge forgo forks forms forte forth forts forty forum fouls found fount fours fowls foxed foxes foyer frack frail frame franc frank frats fraud frays freak freed freer frees fresh frets friar fried fries frill frisk frizz frock frogs frond front frost froth frown froze fruit frump fryer fucks fudge fuels fugue fulls fully fumed fumes funds fungi funks funky funny furls furry furze fused fuses fussy fusty futon fuzzy gabby gable gaffe gaffs gaily gains gaits galas gales galls gamed gamer games gamin gamma gamut gangs gaped gapes garbs gases gasps gassy gated gates gaudy gauge gaunt gauze gauzy gavel gawks gawky gayer gazed gazer gazes gears gecko geeks geeky geese gelds gelid genes genie genii genre gents genus geode germs getup ghost ghoul giant giddy gifts gilds gills gilts gimme gimpy girds girls girth girts given gives gizmo glade glads gland glare glass glaze gleam glean glens glide glint glitz gloat globe globs gloom glory gloss glove glows glued glues gluey gluts glyph gnarl gnash gnats gnaws gnome goads goals goats godly gofer going golds golfs golly gonad goner gongs gonna goods goody gooey goofs goofy gooks goons goose gored gores gorge gorse gotta gouge gourd gouty gowns grabs grace grade grads graft grail grain grams grand grant grape graph grasp grass grate grave gravy graze great grebe greed green greet greys grids grief grill grime grimy grind grins gripe grips grist grits groan groin groom grope gross group grout grove growl grown grows grubs gruel gruff grunt guano guard guava guess guest guide guild guile guilt guise gulag gulch gulfs gulls gully gulps gumbo gummy gunny guppy gurus gushy gusto gusts gusty gutsy guyed gybed gybes gypsy gyros habit hacks hafts haiku hails hairs hairy hakes haled haler hales halls halon halos halts halve hands handy hangs hanks hanky happy hardy hared harem hares harks harms harps harpy harry harsh harts hasps haste hasty hatch hated hater hates hauls haunt haven haves havoc hawed hawks hayed hazed hazel hazes heads heady heals heaps heard hears heart heath heats heave heavy hedge heeds heels hefts hefty heirs heist helix hello helms helot helps hence henna herbs herds heron hertz hewed hewer hexed hexes hicks hided hides highs hiked hiker hikes hills hilly hilts hinds hinge hints hippo hippy hired hires hitch hived hives hoard hoary hobby hobos hocks hogan hoist hokey hokum holds holed holes holly homed homer homes homey honed hones honey honks hooch hoods hooey hoofs hooks hooky hoops hoots hoped hopes horde horns horny horse hosed hoses hosts hotel hotly hound hours house hovel hover howdy howls hubby huffs huffy huger hulas hulks hulls human humid humps humus hunch hunks hunts hurls hurry hurts husks husky hussy hutch hydra hyena hying hymen hymns hyped hyper hypes hypos iambs icier icily icing icons ideal ideas idiom idiot idled idler idles idols idyll igloo image imams imbue impel imply inane inapt inbox incur index inept inert infer infix ingot inked inlay inlet inner input inset inter inure iotas irate irked irons irony isles islet issue itchy items ivies ivory jabot jacks jaded jades jails jambs japan japed japes jaunt jawed jazzy jeans jeeps jeers jells jelly jerks jerky jests jetty jewel jibed jibes jiffy jihad jilts jimmy jinni jived jives jocks johns joins joint joist joked joker jokes jolly jolts joule joust jowls joyed judge juice juicy julep jumbo jumps jumpy junco junks junta juror kapok kaput karat karma kayak kazoo kebab keels keens keeps kerbs ketch keyed khaki khans kicks kicky kiddo kills kilns kilos kilts kinda kinds kings kinks kinky kiosk kited kites kitty kiwis klutz knack knave knead kneed kneel knees knell knelt knife knits knobs knock knoll knots known knows koala kooks kooky krone kudos kudzu label labia laced laces lacks laded laden lades ladle lager lairs laity lakes lamas lambs lamed lamer lames lamps lance lands lanes lanky lapel lapse larch lards large largo larks larva laser lasso lasts latch later latex lathe laths latte lauds laugh lawns laxer laxly layer lazed lazes leach leads leafs leafy leaks leaky leans leaps leapt learn lease leash least leave ledge leech leeks leers leery lefts lefty legal leggy legit lemma lemme lemon lemur lends leper letup levee level lever liars libel licit licks liege liens lifer lifts light liked liken liker likes lilac lilts limbo limbs limed limes limit limns limos limps lined linen liner lines lingo links lions lipid lisle lisps lists lithe litre lived liven liver lives livid llama llano loads loafs loamy loans loath lobby lobed lobes local locks locus lodes lodge lofts lofty loges logic login logon logos loins lolls loner longs looks looms loons loony loops loopy loose loots loped lopes lords lorry loser loses lotto lotus louse lousy louts loved lover loves lowed lower lowly loyal luaus lubed lubes lucid lucks lucky lucre lulls lumps lumpy lunar lunch lunge lungs lupin lupus lurch lured lures lurid lurks lusts lusty lutes lying lymph lynch lyres lyric macaw maced maces macho macro madam madly magic magma maids mails maims mains maize major maker makes males malls malts mamas mambo mamma manes manga mange mango mangy mania manic manly manna manor manse maple march mares maria marks marry marsh marts masks mason masts match mated mates matte matts matzo mauls mauve maven maxed maxes maxim maybe mayor mazes meals mealy means meant meats meaty mecca medal media medic meets melds melon melts memes memos mends menus mercy meres merge merit merry mesas messy metal meted meter metes metre metro mewed mewls miaow middy midge midst miens miffs might miked mikes milch miler miles milfs milks milky mills mimed mimes mimic mince minds mined miner mines minim minis minks minor mints minty minus mired mires mirth misdo miser mists misty mites mitre mitts mixed mixer mixes moans moats mocha mocks modal model modem modes mogul moire moist molar moles molls mommy money monks month mooch moods moody mooed moons moors moose moots moped mopes moral moray mores morns moron mosey mossy motel motes moths motif motor motto mould moult mound mount mourn mouse mousy mouth moved mover moves movie mowed mower mucks mucky mucus muddy muffs mufti muggy mulch mules mulls multi mummy mumps munch mural murks murky mused muses mushy music musky mussy musts musty muted muter mutes mutts mynah myrrh myths nabob nacho nacre nadir naiad nails naive naked named names nanny napes nappy narcs nasal nasty natal natty naval navel naves nears neath necks needs needy neigh nerds nerdy nerve nervy nests never newel newer newly newsy newts nexus nicer niche nicks niece nifty nigga night nimbi nines ninja ninny ninth nippy nitre nixed nixes noble nobly nodal noddy nodes noels noise noisy nomad nonce nooks noose norms north nosed noses notch noted notes nouns novae novas novel noway nuder nudes nudge nuked nukes nulls numbs nurse nutty nylon nymph oaken oakum oared oases oasis oaten oaths obese obeys obits oboes occur ocean ochre octal octet odder oddly odium odour offal offed offer often ogled ogles ogres oiled oinks okays okras olden older oldie olive omega omens omits onion onset oozed oozes opals opens opera opine opium opted optic orals orate orbit order organ osier other otter ought ounce ousts outdo outed outer outgo ovals ovary ovens overs overt ovoid ovule owing owlet owned owner oxbow oxide ozone paced paces packs pacts paddy padre paean pagan paged pager pages pails pains paint pairs paled paler pales palls palms palmy palsy panda panel panes pangs panic pansy pants papal papas paper parch pared pares parka parks parry parse parts party pasha pasta paste pasts pasty patch pates paths patio patsy patty pause paved paves pawed pawls pawns payed payee payer peace peach peaks peals pearl pears pecan pecks pedal peeks peels peeps peers peeve pekoe pelts penal pence pends penis penny peons peony peppy perch peril perks perky perms pesky pesos pests petal peter petty pewee phase phial phish phlox phone photo phyla piano picks picky piece piers piety piggy piing piked piker pikes pilaf piled piles pills pilot pimps pinch pined pines pings pinks pinto pints pinup pious piped piper pipes pipit pique pitch pithy piton pivot pixel pixie pizza place plaid plain plait plane plank plans plant plate plays plaza plead pleas pleat plied plies plods plops plots ploys pluck plugs plumb plume plump plums plunk plush poach pocks poems poesy poets point poise poked poker pokes pokey polar poled poles polio polka polls polyp ponds pones pooch poohs pools poops popes poppa poppy porch pored pores porno ports posed poser poses posit posse posts potty pouch pound pours pouts power poxes prank prate prawn prays preen preps press preys price prick pride pried pries prigs prime primp print prior prise prism privy prize probe prods profs promo proms prone prong proof props prose prosy proud prove prowl prows proxy prude prune psalm pshaw psych pubic pucks pudgy puffs puffy puked pukes pulls pulps pulpy pulse pumas pumps punch punks punts pupae pupal pupil puppy puree purer purge purls purrs purse pushy pussy putts putty pwned pygmy pylon pyres pyxes quack quads quaff quail quake qualm quark quart quash quasi quays queen queer quell query quest queue quick quids quiet quill quilt quips quire quirk quite quits quoit quota quote quoth rabbi rabid raced racer races racks radar radii radio radon rafts ragas raged rages raids rails rains rainy raise rajah raked rakes rally ramps ranch randy range rangy ranks rants raped rapes rapid rared rarer rares rasps raspy rated rates ratio ratty raved ravel raven raves rawer rayon razed razes razor reach react reads ready realm reals reams reaps rearm rears rebel rebus rebut recap recur redid reeds reedy reefs reeks reels reeve refer refit regal rehab reign reins relax relay relic remit renal rends renew rents reorg repay repel reply reran rerun reset resin rests retch retry reuse revel revue rheas rheum rhino rhyme riced rices ricks rider rides ridge rifer riffs rifle rifts right rigid riled riles rills rimed rimes rinds rings rinks rinse riots ripen riper risen riser rises risks risky rites ritzy rival riven river rivet roach roads roams roans roars roast robed robes robin robot rocks rocky rodeo roger rogue roils roles rolls roman romps roods roofs rooks rooms roomy roost roots roped ropes roses rosin rotor rouge rough round rouse route routs roved rover roves rowdy rowed rowel rower royal rubes ruddy ruder ruffs rugby ruing ruins ruled ruler rules rumba rummy rumps runes rungs runny runts rupee rural ruses rusks rusts rusty sable sabre sacks sades sadly safer safes sagas sager sages sahib sails saint saith salad sales sally salon salsa salts salty salve salvo samba sames sands sandy saner sangs sappy saris sassy satay sated sates satin satyr sauce saucy sauna saved saver saves savvy sawed saxes scabs scads scald scale scalp scaly scamp scams scans scant scare scarf scars scary scats scene scent schwa scion scoff scold scone scoop scoot scope score scorn scour scout scowl scows scram scrap screw scrip scrod scrub scuba scuds scuff scull scums scurf seals seams seamy sears seats sects sedan sedge seeds seedy seeks seems seeps seers segue seize sells semen semis sends senna sense sepal sepia septa serer serfs serge serum serve servo setup seven sever sewed sewer sexed sexes shack shade shads shady shaft shags shahs shake shaky shale shall shalt shame shams shank shape shard share shark sharp shave shawl sheaf shear sheds sheen sheep sheer sheet shelf shell shied shies shift shill shims shine shins shiny ships shire shirk shirr shirt shits shoal shock shoes shone shook shoos shoot shops shore short shots shout shove shown shows showy shred shrew shrub shrug shuck shuns shunt shush shuts shyer shyly sibyl sicks sided sides sidle siege sieve sifts sighs sight sigma signs silks silky sills silly silos silts since sinew singe sings sinks sinus sired siren sires sisal sises sissy sitar sited sites sixes sixth sixty sized sizer sizes skate skeet skein skews skids skied skier skies skiff skill skimp skims skins skips skirt skits skulk skull skunk slabs slack slags slain slake slams slang slant slaps slash slate slats slave slays sleds sleek sleep sleet slept slews slice slick slide slime slims slimy sling slink slips slits slobs sloes slogs sloop slope slops slosh sloth slots slows slued slues slugs slump slums slung slunk slurp slurs slush sluts slyer slyly smack small smart smash smear smell smelt smile smirk smite smith smock smoke smoky smote smuts snack snafu snags snail snake snaky snaps snare snarl sneak sneer snide sniff snipe snips snits snobs snoop snoot snore snort snots snout snows snowy snubs snuff snugs soaks soaps soapy soars sober socks sodas sofas softy soggy soils solar soled soles solid solos solve sonar songs sonic sonny sooth sooty soppy sorer sores sorry sorta sorts sough souls sound soups soupy sours souse south sowed sower space spade spake spams spank spans spare spark spars spasm spate spats spawn spays speak spear speck specs speed spell spelt spend spent sperm spews spice spicy spied spiel spies spike spiky spill spilt spine spins spiny spire spite spits splat splay split spoil spoke spoof spook spool spoon spoor spore sport spots spout sprat spray spree sprig spuds spume spunk spurn spurs spurt squab squad squat squaw squid stabs stack staff stage stags staid stain stair stake stale stalk stall stamp stand stank staph stare stark stars start stash state stats stave stays stead steak steal steam steed steel steep steer stein stems stent steps stern stews stick sties stiff stile still stilt sting stink stint stirs stoat stock stoic stoke stole stomp stone stony stood stool stoop stops store stork storm story stout stove stows strap straw stray strep strew strip strop strum strut stubs stuck studs study stuff stump stung stunk stuns stunt style styli suave sucks sudsy suede sugar suing suite suits sulks sulky sully sumac sumps sunny sunup super surer surfs surge surly sushi swabs swags swain swami swamp swank swans swaps sward swarm swash swath swats sways swear sweat sweep sweet swell swept swift swigs swill swims swine swing swipe swirl swish swoon swoop sword swore sworn swung sylph syncs synod syrup tabby table taboo tacit tacks tacky tacos taffy tails taint taken taker takes tales talks tally talon tamed tamer tames tamps tango tangs tangy tanks tansy taped taper tapes tapir tardy tared tares taros tarot tarps tarry tarts taser tasks taste tasty tatty taunt taupe tawny taxed taxes taxis teach teaks teals teams tears teary tease teats techs teems teens teeny teeth telex tells tempo temps tempt tends tenet tenon tenor tense tenth tents tepee tepid terms terns terry terse tests testy texts thank thaws thees theft their theme there these theta thick thief thigh thine thing think thins third thong thorn those thous three threw throb throe throw thrum thuds thugs thumb thump thyme tiara tibia ticks tidal tided tides tiers tiffs tiger tight tilde tiled tiles tills tilts timed timer times timid tines tinge tings tinny tints tipsy tired tires titan tithe title tizzy toads toady toast today toddy togas toils toked token tokes tolls tombs tomes tonal toned toner tones tongs tonic tonne tools tooth toots topaz topic toque torch torso torte torts torus total toted totem totes touch tough tours touts towed towel tower towns toxic toxin toyed trace track tract trade trail train trait tramp trams traps trash trawl trays tread treat treed trees treks trend tress triad trial tribe trice trick tried tries trike trill trims trios tripe trips trite troll tromp troop trope troth trots trout troys truce truck trued truer trues truly trump trunk truss trust truth tryst tsars tubas tubby tubed tuber tubes tucks tufts tulip tulle tumid tummy tunas tuned tuner tunes tunic tunny turds turfs turns tusks tutor tutus tuxes twain twang tweak tweed tweet twerk twerp twice twigs twill twine twins twirl twist twits tying tykes typed types typos tyres tyros udder ulcer ulnae ultra umbel umber umiak umped unbar uncle uncut under undid undue unfit unify union unite units unity unman unpin unsay unset untie until unwed unzip upend upped upper upset urban urged urges urine usage users usher using usual usurp usury uteri utter uvula vague vales valet valid value valve vamps vanes vaped vapes vapid vases vasts vault vaunt veeps veers vegan veils veins velds venal vends venom vents venue verbs verge verse verve vests vetch vexed vexes vials viand vibes vicar viced vices video views vigil viler villa vines vinyl viola viols viper viral vireo virus visas vised vises visit visor vista vital vivas vivid vixen vocal vodka vogue voice voids voile voles volts vomit voted voter votes vouch vowed vowel vulva vying wacko wacks wacky waded wader wades wadis wafer wafts waged wager wages wagon waifs wails waist waits waive waked waken wakes waled wales walks walls waltz wands waned wanes wanly wanna wants wards wares warms warns warps warts warty wasps waste watch water watts waved waver waves waxed waxen waxes weals weans wears weary weave wedge weeds weedy weeks weeps weepy weest wefts weigh weird weirs welds wells welsh welts wench wends wetly whack whale whams wharf whats wheal wheat wheel whelk whelp whens where whets which whiff while whims whine whiny whips whirl whirr whisk whist white whits whizz whole whoop whore whorl whose wicks widen wider widow width wield wight wikis wilds wiled wiles wills wilts wimps wimpy wince winch winds windy wined wines wings winks winos wiped wiper wipes wired wires wiser wises wisps wispy witch witty wives woken wolfs woman wombs women woods woody wooed wooer woofs woozy words wordy works world worms wormy worry worse worst worth would wound woven wowed wrack wraps wrath wreak wreck wrens wrest wring wrist write writs wrong wrote wroth wrung wryer wryly xenon xylem yacht yahoo yanks yards yarns yawed yawls yawns yeahs yearn years yeast yells yelps yeses yield yodel yogis yoked yokel yokes yolks young yours youth yowls yucca yucky yummy zebra zebus zeros zests zilch zincs zings zippy zonal zoned zones zooms"},WC={4:"abet able ably aced aces ache acid acne acre acts adds aeon afar aged ages ahoy aide aids ails aims airs airy ajar akin alas ales alga ally alms also alto amen amid amok amps anew anon ants aped apes apex arch arcs area ares aria arid arks arms army arts asks atom aunt aura auto avid avow away awed awes awry axed axes axis axle ayes babe baby back bade bags bail bait bake bald bale ball balm band bang bani bank bans barb bard bare bark barn bars base bash bask bass bath bats baud bawl bays bead beak beam bean bear beat beds beef been beer bees beet begs bell belt bend bent best beta bets bias bibs bide bids bike bile bill bind bins bird bite bits blab bled blew blip blob bloc blog blot blow blue blur boar boas boat bobs bode body bogs boil bold bolt bomb bond bone bony book boom boon boor boos boot bore born boss both bout bowl bows boys brag bran bras brat bray bred brew brim brow buck buds buff bugs bulb bulk bull bump bums bung bunk buns buoy burn burp burr bury bush buss bust busy buts buys buzz byes byte cabs cage cake calf call calm came camp cane cans cant cape caps card care carp cars cart case cash cask cast cats cave caws cede cell cent chap char chat chef chew chic chin chip chop chow chug chum cite city clad clam clan clap claw clay clef clip clod clog clot club clue coal coat coax cobs code cods cogs coil coin coke cold colt coma comb come cone cons cook cool coop coos cope cops copy cord core cork corn cost cosy cots coup cove cows crab crag cram crew crib crop crow crux cube cubs cued cues cuff cull cult cums cups curb curd cure curl curt cute cuts cyst dabs dads daft dais dame damp dams dank dare dark darn dart dash data date daub dawn days daze dead deaf deal dean dear debt deck deed deem deep deer deft defy deli dens dent deny desk dial dice died dies diet digs dill dime dims dine dins dips dire dirt disc dish disk dive dock dodo doer does dogs dole doll dome done dons doom door dope dose dote dots dour dove down doze drab drag draw drew drip drop drug drum drys dual dubs duck duct dude duds duel dues duet duff duke dull duly dumb dump dune dung dunk dupe dusk dust duty dyed dyes each earl earn ears ease east easy eats eave ebbs echo eddy edge edgy edit eels eggs egos eked ekes elks elms else emir emit ends envy epic eras ergo errs etch even ever eves evil ewes exam exit eyed eyes face fact fade fads fail fair fake fall fame fang fans fare farm fast fate fats fawn faze fear feat feds feed feel fees feet fell felt fend fern feud fibs figs file fill film find fine fins fire firm firs fish fist fits five fizz flag flak flap flat flaw flea fled flee flew flex flip flit flog flop flow flue flux foal foam foes fogs foil fold folk fond font food fool foot ford fore fork form fort foul four fowl foxy fray free fret frog from fuel full fume fund furl furs fury fuse fuss fuzz gabs gags gain gait gala gale gall gals game gang gape gaps garb gash gasp gate gave gawk gays gaze gear geed gees geld gems gene gent germ gets gift gigs gild gill gilt gins girl gist give glad glee glen glib glow glue glum glut gnat gnaw gnus goad goal goat gobs gods goes gold golf gone gong good goof goon gore gory gosh gout gown grab gram grew grey grid grim grin grip grit grow grub gulf gull gulp gums guns guru gush gust guts guys gybe gyms hack hags hail hair hale half hall halo halt hams hand hang hard hare hark harm harp hart hash hate hats haul have hawk hays haze hazy head heal heap hear heat heed heel heir held helm help hemp hems hens herb herd here hero hers hews hick hide high hike hill hilt hims hind hint hips hire hiss hits hive hoax hobo hock hoed hoes hogs hold hole holy home hone honk hood hoof hook hoop hoot hope hops horn hose host hour hove howl hows hubs hued hues huff huge hugs hulk hull hump hums hung hunk hunt hurl hurt hush husk huts hymn iced ices icon idea idle idly idol ills imps inch info inks inky inns into ions iota iris irks iron isle itch item jabs jack jade jail jamb jams jars jaws jays jazz jeer jell jerk jest jets jibe jigs jilt jinx jobs jogs join joke jolt jots joys judo jugs jump junk jury just jute juts keel keen keep kegs kelp kept kerb keys kick kids kill kiln kilo kilt kind king kink kiss kite kits kiwi knee knew knit knot know labs lace lack lacy lade lads lady lags laid lain lair lake lamb lame lamp land lane laps lard lark lash lass last late lath laud lava lawn laws lays lazy lead leaf leak lean leap leek leer left legs lend lens lent less lest lets levy lewd liar lice lick lids lied lies lieu life lift like lilt lily limb lime limp line link lint lion lips lisp list live load loaf loam loan lobe lobs lock loft logo logs loin loll lone long look loom loon loop loot lope lops lord lore lose loss lost lots loud love lows luck lugs lull lump lung lure lurk lush lust lute lyre mace made mads maid mail maim main make male mall malt mama mane mans many maps mare mark mars mart mash mask mass mast mate mats matt maul maze meal mean meat meek meet melt memo mend menu mere mesh mess mete mews mice mien mike mild mile milk mill mime mind mine mink mint mire miss mist mite mitt moan moat mobs mock mode mole monk mood moon moor moos moot mope mops more morn moss most moth move mows much muck muff mugs mule mull mums muse mush musk muss must mute mutt myth nabs nags nail name nape naps navy nays near neat neck need neon nest nets news newt next nice nick nigh nine nips nits node nods noes none nook noon norm nose nosy note noun nova nude null numb nuns nuts oafs oaks oars oath obey oboe odds odes offs ogle ogre ohms oils oily okay okra omen omit once ones only onto onus ooze opal open opts opus oral ores orgy ouch ours oust outs oval oven over ovum owed owes owls owns oxen pace pack pact pads page paid pail pain pair pale pall palm pals pane pang pans pant papa pare park pars part pass past pate path pats pave pawn paws pays peak peal pear peas peat peck peek peel peep peer pegs pelt pens peon peps perk pert pest pets pews pick pier pies pigs pike pile pill pine pink pins pint pipe pits pity plan play plea plod plop plot ploy plug plum plus pods poem poet poke poky pole poll polo pomp pond pony pool poop poor pope pops pore pork port pose post posy pots pour pout pram pray prey prim prod prom prop pros prow puck puff puke pull pulp puma pump punk puns punt puny pups pure purr push puts putt pyre quay quip quit quiz race rack racy raft rage rags raid rail rain rake ramp rams rang rank rant raps rapt rare rash rasp rate rats rave rays raze read real ream reap rear redo reds reed reef reek reel rein rely rend rent rest revs ribs rice rich ride rids rife rift rigs rile rims rind ring rink riot ripe rips rise risk rite road roam roar robe robs rock rode rods roes role roll romp roof rook room root rope rose rosy rote rots rout rows rubs ruby rude rued rues ruff rugs ruin rule rump rums rune rung runs runt ruse rush rust ruts sack sacs safe saga sage sags said sail sake saki sale salt same sand sane sang sank saps sari sash save saws says scab scan scar scum seal seam sear seas seat sect seed seek seem seen seep seer sees self sell send sent sets sewn sews sham shed shes shin ship shod shoe shoo shop shot show shun shut sick sics side sift sigh sign silk sill silo silt sine sing sink sins sips sire sirs site sits size skew skid skim skin skip skis skit slab slam slap slat slay sled slew slid slim slip slit slob slog slop slot slow slug slum slur smog smug smut snag snap snip snob snot snow snub snug soak soap soar sobs sock soda sods sofa soft soil sold sole solo some song sons soon soot sops sore sort soul soup sour sown sows span spar spas spat spay sped spew spin spit spot spry spud spun spur stab stag star stay stem step stew stir stop stow stub stud stun subs such suck suds sued sues suit sulk sums sung sunk suns sure surf swab swam swan swap swat sway swig swim swum tabs tack taco tact tags tail take talc tale talk tall tame tang tank tans tape taps tars tart task taut taxi teak team tear teas teat teed teem teen tees tell tend tens tent term test text than that thaw thee them then they thin this thou thud thug thus tick tide tidy tied tier ties tiff tile till tilt time ting tins tint tiny tips tire toad toed toes toga toil told toll tomb tome tone tong tons took tool toot tops tore torn toss tote tots tour tout town tows toys trap tray tree trek trim trio trip trod trot true tsar tuba tube tubs tuck tuft tugs tuna tune turf turn tusk twee twig twin twos type tyre ugly undo unit unto upon urge urns used user uses vain vane vans vary vase vast vats veal veer veil vein vend vent verb very vest veto vets vial vice vied vies view vile vine visa vise void volt vote vows wade wads waft wage wags waif wail wait wake walk wall wand wane want ward warm warn warp wars wart wary wash wasp watt wave wavy waxy ways weak wean wear webs weds weed week weep weer wees weld well welt went wept were west wets what when whet whew whim whip whoa whom whys wick wide wife wigs wild will wilt wily wind wine wing wink wins wipe wire wiry wise wish wisp wist with wits wive woes woke woks wolf womb wont wood woof wool woos word wore work worm worn wove wows wrap wren writ yaks yams yank yaps yard yarn yawn year yell yelp yens yeti yews yoga yoke yolk your yous yowl yuck zany zeal zero zest zeta zinc zips zone zoom zoos",5:"aback abate abbey abbot abets abhor abide abler abode abort about above abuse abyss ached aches acids acing acorn acres acrid acted actor acute adage adapt added adept admit adobe adopt adore adorn adult aeons affix afoot after again agent agile aglow agony agree ahead aided aides ailed aimed aired aisle alarm album alert algae alias alibi alien align alike alive allay alley allot allow alloy aloft alone along aloof aloud alpha altar alter altos amass amaze amber amble amend amiss among ample amply amuse angel anger angle angry angst ankle annex annoy annul antic anvil aorta apart aping appal apple apply apron apter aptly arced areas arena argue arias arise armed aroma arose array arrow arses arson ashed ashen ashes aside asked askew aspen asses asset atlas atoms atone attic audio audit aunts aural auras autos avail avert avoid avows await awake award aware awful awing awoke axing axiom axles azure babes backs bacon badge badly bagel baggy bails baits baked baker bakes balds baled bales balls balms balmy banal bands bandy bangs banjo banks barbs bards bared barer bares barge barks barns baron based baser bases basic basil basin basis basks baste batch bathe baths baton baulk bawdy bawls bayed bayou beach beads beady beaks beams beans beard bears beast beats beech beefs beefy beers beets befit began begin begun beige being belch belie bells belly below belts bench bends bents beret berry berth beset bests bible bides bigot biked bikes bills binds bingo biped birch birds birth bison bites blabs black blade blame bland blank blare blast blaze bleak bleat bleed blend bless blimp blind blink blips bliss blitz blobs block blocs blogs blond blood bloom blots blown blows blued bluer blues bluff blunt blurb blurs blurt blush board boars boast boats boded bodes bogus boils bolts bombs bonds boned bones bonus booby booed books booms boons boors boost booth boots booty booze bored bores borne bosom bossy botch bough bound bouts bowed bowel bowls boxed boxer boxes brace brags braid brain brake brand brash brass brats brave bravo brawl brawn brays bread break breed brews bribe brick bride brief brims brine bring brink briny brisk broad broil broke brood brook broom broth brown brows brunt brush brute bucks buddy budge buffs buggy bugle build built bulbs bulge bulks bulky bulls bully bumps bumpy bunch bunks bunny buoys burly burns burnt burps burro burrs burst buses bushy busts butte butts buxom buyer bytes byway cabin cable cacao cache cacti cadet caged cages cagey caked cakes calls calms calve camel cameo camps canal candy caned canes canny canoe canon caped caper capes carat cards cared cares cargo carol carps carry carts carve cased cases casks caste casts catch cater caulk cause caved caves cawed cease cedar ceded cedes cello cells cents chafe chaff chain chair chalk champ chant chaos chaps charm chars chart chase chasm chats cheap cheat check cheek cheep cheer chefs chess chest chews chewy chick chide chief child chill chime chimp china chink chins chips chirp choir choke chops chord chore chose chows chuck chugs chums chunk churn chute cider cigar cinch circa cited cites civic civil clack claim clamp clams clang clank clans claps clash clasp class claws clean clear cleat clefs cleft clerk click cliff climb clime cling clink clips cloak clock clods clogs clone close cloth clots cloud clout clove clown clubs cluck clued clues clump clung coach coals coast coats cobra cocks cocky cocoa coded codes coils coins coked cokes colds colic colon colts comas combs comes comet comic comma cones cooed cooks cools coops coped copes coral cords cored cores corks corns corny corps costs couch cough could count coups court cover coves covet cowed cower coyer crabs crack craft crags cramp crams crane crank crash crass crate crave crawl craze crazy creak cream creed creek creep crepe crept crest crews cribs cried cries crime crisp croak crock crony crook croon crops cross crowd crown crows crude cruel crumb crush crust crypt cubed cubes cubic cuffs cuing culls cults curbs curds cured cures curio curls curly curry curse curve cuter cycle cynic cysts daddy daily dairy daisy dally dames damns damps dance dandy dared dares darns darts dated dates datum daubs daunt dawns dazed dazes deals dealt deans dears death debit debts debug debut decay decks decoy decry deeds deems deeps defer deify deign deity delay delis delta delve demon denim dense dents depot depth desks deter devil dials diary diced dices diets digit diked dills dimer dimes dimly dined diner dines dingy direr dirge dirty disco discs disks ditch ditto ditty dived diver dives dizzy docks dodge doers dogma doily doing doled doles dolls dolly domed domes donor dooms doors doped dopes dopey dosed doses doted dotes doubt dough douse doves dowdy downs downy dowry dozed dozen dozes drabs draft drags drain drama drank drape drawl drawn draws dread dream dregs dress dried drier dries drift drill drily drink drips drive droll drone drool droop drops dross drove drown drugs drums drunk dryer ducks ducts duded dudes duels duets dukes dulls dully dummy dumps dumpy dunce dunes dungs dunks dunno duped dupes dusky dusts dusty duvet dwarf dwell dwelt dying eager eagle earls early earns earth eased easel eases eaten eater eaves ebbed ebony edged edger edges edict edits eerie egged eight eject eking elbow elder elect elegy elite elope elude elves email embed ember emirs emits empty enact ended endow enema enemy enjoy enrol ensue enter entry envoy epics epoch equal equip erase erect erode erred error erupt essay ether ethic ethos evade evens event every evict evils evoke exact exalt exams excel exert exile exist exits expel extol extra exude exult fable faced faces facet facts faded fades fails faint fairs fairy faith faked fakes falls false famed fancy fangs farce fared fares farms fasts fatal fated fates fatty fault fauna fawns fazed fazes fears feast feats feeds feels feign feint fells felon felts fence fends ferns ferry fetch feted fetid fetus feuds fever fewer fibre fiche field fiend fiery fifth fifty fight filch filed files filet fills filly films filmy filth final finch finds fined finer fines fired fires firms first fishy fists fiver fives fixed fixes fizzy flags flail flair flake flaky flame flank flaps flare flash flask flats flaws fleas fleck flees fleet flesh flick flied flies fling flint flips flirt flits float flock flogs flood floor flops flora floss flour flout flown flows flues fluff fluid fluke flung flunk flush flute flyer foals foams foamy focal focus fogey foggy foils foist folds folks folly fonts foods fools foots foray force fords fores forge forgo forks forms forte forth forts forty forum fouls found fount fours fowls foxed foxes foyer frail frame franc frank fraud frays freak freed freer frees fresh frets friar fried fries frill frisk frock frogs frond front frost froth frown froze fruit fudge fuels fulls fully fumed fumes funds fungi funny furls furry fused fuses fussy fuzzy gable gaily gains gaits galas gales galls gamed gamer games gamma gamut gangs gaped gapes garbs gases gasps gated gates gaudy gauge gaunt gauze gavel gawks gawky gayer gazed gazes gears geese gelds genes genie genii genre gents genus germs ghost ghoul giant giddy gifts gilds gills gilts gimme girls girth given gives glade glads gland glare glass glaze gleam glean glens glide glint gloat globe gloom glory gloss glove glows glued glues gluts gnarl gnash gnats gnaws gnome goads goals goats godly going golds golfs goner gongs gonna goods goody gooey goofs goofy goons goose gored gores gorge gouge gourd gowns grabs grace grade graft grain grams grand grant grape graph grasp grass grate grave gravy graze great greed green greet greys grids grief grill grime grimy grind grins gripe grips grits groan groin groom grope gross group grove growl grown grows grubs gruel gruff grunt guard guess guest guide guild guile guilt guise gulch gulfs gulls gully gulps gummy guppy gurus gusts gusty guyed gybed gybes habit hacks hails hairs hairy haled haler hales halls halon halos halts halve hands handy hangs happy hardy hared harem hares harks harms harps harry harsh harts haste hasty hatch hated hates hauls haunt haven haves havoc hawks hayed hazed hazel hazes heads heady heals heaps heard hears heart heath heats heave heavy hedge heeds heels hefty heirs hello helms helps hence herbs herds heron hewed hicks hided hides highs hiked hiker hikes hills hilly hilts hinds hinge hints hippy hired hires hitch hived hives hoard hobby hobos hocks hoist holds holed holes holly homed homes homey honed hones honey honks hoods hoofs hooks hoops hoots hoped hopes horde horns horse hosed hoses hosts hotel hotly hound hours house hovel hover howls huffs huffy huger hulks hulls human humid humps hunch hunks hunts hurls hurry hurts husks husky hutch hyena hymns icier icing icons ideal ideas idiom idiot idled idler idles idols igloo image impel imply inane incur index inept inert infer infix inked inlay inlet inner input inter iotas irate irked irons irony isles issue itchy items ivies ivory jacks jaded jades jails jambs jaunt jawed jeans jeers jells jelly jerks jerky jests jetty jewel jibed jibes jiffy jilts joins joint joked joker jokes jolly jolts joyed judge juice juicy jumbo jumps jumpy junks junta juror karat kayak keels keens keeps kerbs keyed khaki kicks kills kilns kilos kilts kinda kinds kings kinks kinky kiosk kited kites kitty kiwis knack knead kneed kneel knees knelt knife knits knobs knock knoll knots known knows koala kudos label laced laces lacks laded laden lades ladle lager lairs lakes lambs lamed lamer lames lamps lance lands lanes lanky lapel lapse lards large larks larva laser lasts latch later latex lathe laths lauds laugh lawns laxer layer leach leads leafs leafy leaks leaky leans leaps leapt learn lease leash least leave ledge leech leeks leers leery lefts legal lemme lemon lends leper letup levee level lever liars libel licks lifts light liked liken liker likes lilac lilts limbo limbs limed limes limit limps lined linen liner lines lingo links lions lisps lists lithe litre lived liven liver lives livid llama loads loafs loans loath lobby lobes local locks lodge lofts lofty logic loins lolls longs looks looms loons loony loops loose loots loped lopes lords lorry loser loses lotus louse lousy loved lover loves lowed lower lowly loyal lucid lucks lucky lulls lumps lumpy lunar lunch lunge lungs lupin lurch lured lures lurid lurks lusts lusty lutes lying lymph lynch lyres lyric maced maces macho madam madly magic maids mails maims mains maize major maker makes males malls malts mamas mamma manes mange mango mangy mania manic manly manor maple march mares maria marks marry marsh marts masks mason masts match mated mates matte matts mauls mauve maxim maybe mayor mazes meals mealy means meant meats medal media meets melon melts memos mends menus mercy meres merge merit merry messy metal meted meter metes metre metro mewed miaow midst miens might miked mikes miles milks milky mills mimed mimes mimic mince minds mined miner mines minks minor mints minus mired mires mirth miser mists misty mites mitts mixed mixer mixes moans moats mocks modal model modes moist molar moles money monks month moods moody mooed moons moors moose moots moped mopes moral morns moron mossy motel moths motif motor motto mould moult mound mount mourn mouse mousy mouth moved mover moves movie mowed mower mucks mucus muddy muffs muggy mulch mules mulls multi mummy mumps munch mural murky mused muses mushy music musts musty muted muter mutes mutts myths nails naive naked named names napes nappy nasal nasty natty naval navel nears necks needs needy neigh nerve nests never newer newly newsy newts nicer niche nicks niece nifty night nines ninny ninth nippy noble nobly nodes noise noisy nomad nooks noose norms north nosed noses notch noted notes nouns novel nuder nudes nudge nulls numbs nurse nutty nylon nymph oared oases oasis oaths obese obeys oboes occur ocean octal odder oddly odour offed offer often ogled ogles ogres oiled okays okras olden older olive omega omens omits onion onset oozed oozes opals opens opera opium opted optic orals orbit order organ other otter ought ounce ousts outdo outed outer ovals ovary ovens overs overt owing owned owner oxide ozone paced paces packs pacts paddy pagan paged pager pages pails pains paint pairs paled paler pales palls palms panda panel panes pangs panic pansy pants papal papas paper parch pared pares parka parks parse parts party pasta paste pasts pasty patch pates paths patio patty pause paved paves pawed pawns payed payer peace peach peaks peals pearl pears pecan pecks pedal peeks peels peeps peers peeve pelts penal pence pends penny peons peony perch peril perks perky pesky pests petal peter petty phase phone photo piano picks picky piece piers piety piked pikes piled piles pills pilot pinch pined pines pinks pints pious piped pipes pique pitch pithy pivot pixie pizza place plaid plain plane plank plans plant plate plays plaza plead pleas pleat plied plies plods plops plots ploys pluck plugs plumb plume plump plums plush poach poems poets point poise poked poker pokes pokey polar poled poles polio polka polls polyp ponds pools poops poppy porch pored pores ports posed poses posts pouch pound pours pouts power prank prawn prays preen press preys price prick pride pried pries prime primp print prior prise prism privy prize probe prods proms prone prong proof props prose proud prove prowl prows proxy prude prune psalm psych pucks pudgy puffs puffy puked pukes pulls pulps pulse pumas pumps punch punks punts pupil puppy puree purer purge purrs purse pushy putts putty pyres quack quail quake qualm quark quart quash quays queen quell query quest queue quick quiet quill quilt quips quirk quite quits quota quote rabbi rabid raced racer races racks radar radii radio rafts raged rages raids rails rains rainy raise raked rakes rally ramps ranch range ranks rants raped rapes rapid rared rarer rares rasps rated rates ratio ratty raved ravel raven raves rawer rayon razed razes razor reach react reads ready realm reals reams reaps rears rebel rebut recap recur redid reeds reefs reeks reels refer regal reign reins relax relay relic remit rends renew rents repay repel reply reset resin rests retch retry reuse revel revue rhino rhyme riced rices rider rides ridge rifer rifle rifts right rigid riled riles rinds rings rinks rinse riots ripen riper risen riser rises risks risky rites rival river rivet roach roads roams roars roast robed robes robin robot rocks rocky rodeo rogue roles rolls roman romps roofs rooks rooms roomy roost roots roped ropes roses rotor rouge rough round rouse route routs rowdy rowed royal ruddy ruder ruffs rugby ruing ruins ruled ruler rules rummy rumps runes rungs runny runts rural ruses rusts rusty sabre sacks sades sadly safer safes sagas sager sages sails saint salad sales sally salon salts salty salve sames sands sandy saner sangs saris sassy satin sauce saucy sauna saved saver saves savvy sawed scabs scald scale scalp scaly scans scant scare scarf scars scary scene scent scoff scold scoop scoot scope score scorn scour scout scowl scram scrap screw scrub scuff scums seals seams sears seats sects sedan seeds seedy seeks seems seeps seize sells sends sense serum serve seven sever sewed sewer sexed sexes shack shade shady shaft shake shaky shall shame shams shape share shark sharp shave shawl sheaf shear sheds sheen sheep sheer sheet shelf shell shied shies shift shine shins shiny ships shire shirk shirt shoal shock shoes shone shook shoos shoot shops shore short shots shout shove shown shows showy shred shrew shrub shrug shuck shuns shunt shuts shyer sicks sided sides sidle siege sieve sifts sighs sight sigma signs silks sills silly silos silts since sinew singe sings sinks sinus sired siren sires sissy sited sites sixes sixth sixty sized sizer sizes skate skein skews skids skied skies skill skimp skims skins skips skirt skits skulk skull skunk slabs slack slain slake slams slang slant slaps slash slate slats slave slays sleds sleek sleep sleet slept slews slice slick slide slime slims slimy sling slink slips slits slobs slogs slope slops slosh sloth slots slows slugs slump slums slung slunk slurs slush sluts slyer slyly smack small smart smash smear smell smelt smile smirk smite smith smock smoke smoky smote smuts snack snags snail snake snaps snare snarl sneak sneer snide sniff snipe snips snobs snoop snore snort snots snout snows snowy snubs snuff snugs soaks soaps soapy soars sober socks sodas sofas soggy soils solar soled soles solid solos solve songs sonic sooty sorer sores sorry sorta sorts souls sound soups sours south sowed space spade spank spans spare spark spars spasm spate spats spawn spays speak spear speck speed spell spelt spend spent spews spice spicy spied spies spike spill spilt spine spins spire spite spits splat split spoil spoke spoof spook spool spoon spore sport spots spout spray spree sprig spuds spunk spurn spurs spurt squad squat squid stabs stack staff stage stags staid stain stair stake stale stalk stall stamp stand stank stare stark stars start state stave stays steak steal steam steel steep steer stems steps stern stews stick stiff still sting stink stint stirs stock stoke stole stomp stone stony stood stool stoop stops store stork storm story stout stove stows strap straw stray strew strip strum strut stubs stuck studs study stuff stump stung stunk stuns stunt style suave sucks suede sugar suing suite suits sulks sulky sunny sunup super surer surfs surge surly swabs swamp swans swaps swarm swats sways swear sweat sweep sweet swell swept swift swigs swill swims swine swing swipe swirl swish swoon swoop sword swore sworn swung syrup tabby table taboo tacit tacks tacky tacos tails taint taken taker takes tales talks tally talon tamed tamer tames tango tangs tanks taped taper tapes tardy tarry tarts tasks taste tasty tatty taunt tawny taxed taxes taxis teach teaks teams tears tease teats teems teens teeth tells tempo tempt tends tenet tenor tense tenth tents tepee tepid terms terse tests texts thank thaws theft their theme there these theta thick thief thigh thing think thins third thong thorn those thous three threw throb throw thuds thugs thumb thump thyme tiara ticks tidal tided tides tiers tiffs tiger tight tilde tiled tiles tills tilts timed timer times timid tinge tings tinny tints tipsy tired tires title toads toast today togas toils token tolls tombs tomes tonal toned tones tongs tonic tonne tools tooth toots topaz topic torch torso total toted totem totes touch tough tours touts towed towel tower towns toxic toxin toyed trace track tract trade trail train trait tramp traps trash trawl trays tread treat treed trees treks trend trial tribe trick tried tries trill trims trios tripe trips trite troll troop trots trout truce truck trued truer trues truly trump trunk trust truth tsars tubas tubed tubes tucks tufts tulip tummy tunas tuned tuner tunes tunic turfs turns tusks tutor twang tweak tweed tweet twice twigs twine twins twirl twist tying typed types tyres udder ulcer ultra uncle uncut under undid undue unfit unify union unite units unity unman unsay unset untie until upend upped upper upset urban urged urges urine usage users usher using usual usurp uteri utter vague valet valid value valve vanes vases vasts vault veers veils veins vends venom vents venue verbs verge verse verve vests vexed vexes vials vicar viced vices video views vigil viler villa vines vinyl viola viper viral virus visas vised vises visit visor vista vital vivid vocal vodka vogue voice voids volts vomit voted voter votes vouch vowed vowel vying waded wades wafer wafts waged wager wages wagon waifs wails waist waits waive waked waken wakes walks walls waltz wands waned wanes wanna wants wards warms warns warps warts wasps waste watch water watts waved waver waves waxed waxes weans wears weary weave wedge weeds weedy weeks weeps weest weigh weird welds wells welts whack whale wharf whats wheat wheel whens where whets which whiff while whims whine whips whirl whirr whisk white whizz whole whoop whose wicks widen wider widow width wield wilds wills wilts wince winch winds windy wined wines wings winks wiped wiper wipes wired wires wiser wises wisps wispy witch witty wives woken wolfs woman wombs women woods woody wooed woofs words wordy works world worms worry worse worst worth would wound woven wowed wraps wrath wreak wreck wrens wrest wring wrist write writs wrong wrote wrung wryer yacht yanks yards yarns yawns yearn years yeast yells yelps yeses yield yodel yoked yokel yokes yolks young yours youth yowls zebra zeros zests zincs zoned zones zooms"};
+const VAL={},COM={};for(const n of [4,5]){VAL[n]=new Set(WV[n].split(" "));COM[n]=new Set(WC[n].split(" "))}
+const PZ=[["Easy", "cold", "warm", ["cold", "cord", "word", "ward", "warm"]], ["Easy", "fire", "cold", ["fire", "fore", "core", "cord", "cold"]], ["Easy", "milk", "cake", ["milk", "mile", "male", "make", "cake"]], ["Easy", "lose", "wins", ["lose", "lone", "line", "wine", "wins"]], ["Easy", "gold", "mint", ["gold", "gild", "mild", "mind", "mint"]], ["Easy", "east", "west", ["east", "vast", "vest", "west"]], ["Medium", "head", "tail", ["head", "heal", "teal", "tell", "tall", "tail"]], ["Medium", "hand", "foot", ["hand", "band", "bond", "fond", "food", "foot"]], ["Medium", "ship", "boat", ["ship", "chip", "chap", "chat", "coat", "boat"]], ["Medium", "wind", "rain", ["wind", "wand", "land", "laid", "raid", "rain"]], ["Medium", "hard", "easy", ["hard", "bard", "bare", "base", "ease", "easy"]], ["Medium", "hope", "wish", ["hope", "rope", "ripe", "wipe", "wise", "wish"]], ["Medium", "book", "read", ["book", "boot", "boat", "beat", "bead", "read"]], ["Medium", "ride", "walk", ["ride", "tide", "tile", "tale", "talk", "walk"]], ["Medium", "kind", "mean", ["kind", "bind", "bend", "bead", "bean", "mean"]], ["Medium", "lion", "bear", ["lion", "loon", "boon", "boor", "boar", "bear"]], ["Medium", "moon", "star", ["moon", "boon", "boor", "boar", "soar", "star"]], ["Hard", "snow", "melt", ["snow", "slow", "slot", "slat", "seat", "meat", "melt"]], ["Hard", "bell", "ring", ["bell", "sell", "sill", "silk", "sink", "rink", "ring"]], ["Hard", "fish", "bird", ["fish", "wish", "wise", "wine", "wind", "bind", "bird"]], ["Hard", "fast", "slow", ["fast", "last", "lost", "loot", "soot", "slot", "slow"]], ["Hard", "card", "gift", ["card", "hard", "hart", "halt", "hilt", "gilt", "gift"]], ["Challenge (5 letters)", "grass", "plant", ["grass", "crass", "class", "clans", "plans", "plant"]], ["Challenge (5 letters)", "money", "coins", ["money", "honey", "hones", "cones", "cores", "corns", "coins"]], ["Challenge (5 letters)", "sleep", "dream", ["sleep", "sheep", "cheep", "creep", "creek", "creak", "cream", "dream"]], ["Challenge (5 letters)", "house", "party", ["house", "rouse", "route", "routs", "pouts", "ports", "parts", "party"]], ["Challenge (5 letters)", "black", "white", ["black", "slack", "shack", "shark", "shirk", "shire", "shine", "whine", "white"]], ["Challenge (5 letters)", "start", "cease", ["start", "stare", "share", "shore", "chore", "chose", "chase", "cease"]]],AZ="abcdefghijklmnopqrstuvwxyz";
+const diff1=(a,b)=>a.length===b.length&&[...a].filter((c,i)=>c!==b[i]).length===1;
+function bfs(a,b,set){const S=new Set(set);S.add(a);S.add(b);const prev=new Map([[a,null]]),q=[a];
+  for(let qi=0;qi<q.length;qi++){const w=q[qi];if(w===b)break;for(let i=0;i<w.length;i++)for(const ch of AZ){const n=w.slice(0,i)+ch+w.slice(i+1);if(S.has(n)&&!prev.has(n)){prev.set(n,w);q.push(n)}}}
+  if(!prev.has(b))return null;const p=[b];while(prev.get(p[p.length-1]))p.push(prev.get(p[p.length-1]));return p.reverse()}
+const bestPath=(a,b)=>bfs(a,b,COM[a.length])||bfs(a,b,VAL[a.length]);
+let S=store.get("weaverStarter",{i:0,custom:null,words:[]});if(!Array.isArray(S.words))S={i:0,custom:null,words:[]};
+const save=()=>store.set("weaverStarter",S);
+let typed="",done=false;
+const P=()=>S.custom||{name:PZ[S.i][0],a:PZ[S.i][1],b:PZ[S.i][2],sol:PZ[S.i][3]};
+const N=()=>P().a.length,last=()=>S.words.length?S.words[S.words.length-1]:P().a;
+{let html="",g="";PZ.forEach((p,i)=>{if(p[0]!==g){if(g)html+="</optgroup>";g=p[0];html+='<optgroup label="'+esc(g)+'">'}html+='<option value="'+i+'">'+(i+1)+'. '+p[1].toUpperCase()+' → '+p[2].toUpperCase()+'</option>'});$("wvPick").innerHTML=html+"</optgroup>"}
+function tiles(w,cls,target,cur){return '<div class="word '+cls+'">'+[...Array(N())].map((_,i)=>{const c=w[i]||"";return '<div class="t'+(c&&c===target[i]?" hit":"")+(c?"":" empty")+(cur===i?" cur":"")+'">'+esc(c)+'</div>'}).join("")+'</div>'}
+function render(pop){const p=P(),n=N();done=last()===p.b;
+  $("wvName").textContent=S.custom?"Your puzzle":p.name;$("wvPick").value=S.custom?"":String(S.i);
+  $("wvMoves").textContent=S.words.length;$("wvPar").textContent=p.sol.length-1;
+  const ar='<div class="arrow"><i class="fa-solid fa-arrow-down"></i></div>';
+  let h=tiles(p.a,"start",p.b).replace('<div class="word start">','<div class="word start"><span class="lbl">START</span>');
+  S.words.forEach((w,k)=>{h+=ar+tiles(w,(pop&&k===S.words.length-1?"pop":""),p.b)});
+  if(!done){h+=ar+tiles(typed,"input",p.b,Math.min(typed.length,n-1))+'<div class="arrow" style="margin-top:4px">· · ·</div>'+tiles(p.b,"end",p.b).replace('<div class="word end">','<div class="word end"><span class="lbl">TARGET</span>')}
+  $("wvLadder").innerHTML=h;$("wvUndo").disabled=!S.words.length;$("wvHint").disabled=done;
+  $("wvPrev").disabled=!S.custom&&S.i===0;$("wvNext").disabled=!S.custom&&S.i===PZ.length-1}
+function say(t,bad){$("wvMsg").textContent=t;$("wvMsg").classList.toggle("bad",!!bad)}
+function shake(){if(reduce)return;const el=document.querySelector("#wvLadder .word.input");if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}}
+function submit(){if(done)return;const n=N(),w=typed,prev=last(),p=P();
+  if(w.length<n){say("Type "+n+" letters first.",1);SFX.bad();shake();return}
+  if(!diff1(prev,w)){say("Change exactly one letter of "+prev.toUpperCase()+".",1);SFX.bad();shake();return}
+  if(!VAL[n].has(w)&&w!==p.b){say(w.toUpperCase()+" is not in the word list.",1);SFX.bad();shake();return}
+  if(w===p.a||S.words.includes(w)){say("You have already used "+w.toUpperCase()+".",1);SFX.bad();shake();return}
+  S.words.push(w);typed="";save();
+  if(w===p.b){render(true);const m=S.words.length,par=p.sol.length-1;say(m<par?"Amazing! Solved in "+m+" moves – better than our best!":m===par?"Perfect! Solved in "+m+" moves – the best possible!":"Solved in "+m+" moves! The best is "+par+". Can you do it in fewer?");SFX.win();Confetti.go();return}
+  SFX.ok();say(["Nice!","Good word!","Keep going!","Great!"][S.words.length%4]);render(true)}
+function key(k){if(done)return;const n=N();if(k==="enter")return submit();
+  if(k==="back"){typed=typed.slice(0,-1);SFX.key();render();return}
+  if(/^[a-z]$/.test(k)&&typed.length<n){typed+=k;SFX.key();say("");render()}}
+document.addEventListener("keydown",e=>{if(Hub.cur!=="weaver"||typing()||e.ctrlKey||e.metaKey||e.altKey||!$("phoneOver").hidden)return;
+  if(e.key==="Enter"){e.preventDefault();key("enter")}else if(e.key==="Backspace"){e.preventDefault();key("back")}else if(/^[a-zA-Z]$/.test(e.key))key(e.key.toLowerCase())});
+$("wvKb").innerHTML=["qwertyuiop","asdfghjkl","zxcvbnm"].map((r,i)=>'<div class="kr">'+(i===2?'<button type="button" class="k wide" data-k="enter">Enter</button>':'')+[...r].map(c=>'<button type="button" class="k" data-k="'+c+'">'+c+'</button>').join("")+(i===2?'<button type="button" class="k wide" data-k="back" aria-label="Delete"><i class="fa-solid fa-delete-left"></i></button>':'')+'</div>').join("");
+$("wvKb").addEventListener("click",e=>{const b=e.target.closest(".k");if(b)key(b.dataset.k)});
+function load(i){S.i=i;S.custom=null;S.words=[];typed="";save();$("wvSol").hidden=true;say("");render()}
+$("wvPick").addEventListener("change",e=>{if(e.target.value!=="")load(+e.target.value)});
+$("wvPrev").addEventListener("click",()=>load(S.custom?S.i:Math.max(0,S.i-1)));
+$("wvNext").addEventListener("click",()=>load(S.custom?S.i:Math.min(PZ.length-1,S.i+1)));
+$("wvRand").addEventListener("click",()=>{let r;do{r=rnd(PZ.length)}while(r===S.i&&PZ.length>1);load(r)});
+$("wvUndo").addEventListener("click",()=>{S.words.pop();typed="";save();say("");render()});
+$("wvReset").addEventListener("click",()=>{S.words=[];typed="";save();say("");$("wvSol").hidden=true;render()});
+$("wvHint").addEventListener("click",()=>{const p=P(),path=bestPath(last(),p.b);SFX.hint();
+  if(!path){say("No route from "+last().toUpperCase()+". Try Undo.",1);return}
+  say("Hint: try "+path[1].toUpperCase()+" ("+(path.length-1)+" more move"+(path.length>2?"s":"")+" from here)")});
+$("wvShow").addEventListener("click",()=>{const s=$("wvSol");if(!s.hidden){s.hidden=true;return}s.innerHTML=P().sol.map(w=>'<span>'+esc(w)+'</span>').join('<i class="fa-solid fa-arrow-right" style="align-self:center"></i>');s.hidden=false});
+$("wvGo").addEventListener("click",()=>{const a=$("wvA").value.trim().toLowerCase(),b=$("wvB").value.trim().toLowerCase(),m=$("wvCMsg");
+  if(!/^[a-z]{4,5}$/.test(a)||!/^[a-z]{4,5}$/.test(b)||a.length!==b.length){m.textContent="Use two words with the same number of letters (4 or 5).";return}
+  if(a===b){m.textContent="Pick two different words.";return}
+  for(const w of [a,b])if(!VAL[a.length].has(w)){m.textContent=w.toUpperCase()+" is not in the word list.";return}
+  const path=bestPath(a,b);if(!path){m.textContent="There is no ladder between those words. Try another pair.";return}
+  S.custom={name:"Your puzzle",a,b,sol:path};S.words=[];typed="";save();$("wvSol").hidden=true;say("");render();m.textContent="Made! Best possible: "+(path.length-1)+" moves."});
+makeTimer($("wvTimer"),{secs:300,presets:[180,300,600]});
+if(!S.custom&&(S.i<0||S.i>=PZ.length))S.i=0;
+render();
+Hub.views.weaver=()=>({title:"Weaver",info:"Look at the board and help the class find the next word!"});
+}
+</script>
+
+<script>
+// ===================== SENTENCE BUILDER =====================
+{
+const STARTERS=["I want","Yesterday I","My best friend","If I could","At college we","On Saturday","The best thing about","When I grow up","My favourite food","Last night I","In the future","The teacher said"];
+let S=store.get("sentenceB",{words:[],ti:0,per:1,hist:[]});const save=()=>store.set("sentenceB",S);
+const cur=()=>{const L=Turn.list();return L[S.ti%L.length]};
+function render(pop){const L=Turn.list();if(S.ti>=L.length)S.ti=0;
+  $("sbTurn").textContent=Turn.label(cur())+"'s turn";
+  $("sbSent").innerHTML=S.words.length?S.words.map((w,i)=>'<span class="'+(i===S.words.length-1?"last":"")+'">'+esc(w.w)+'</span>').join(""):'<span class="ph">The sentence will appear here. First player, say a word!</span>';
+  if(!pop)$("sbSent").querySelectorAll("span").forEach(s=>s.style.animation="none");
+  $("sbPer").value=String(S.per);$("sbUndo").disabled=!S.words.length;$("sbDone").disabled=!S.words.length;
+  $("sbHist").innerHTML=S.hist.length?S.hist.slice().reverse().map(h=>'<li>'+esc(h)+'</li>').join(""):'<li style="opacity:.7">None yet.</li>';
+  Phones.push()}
+const clean=t=>t.split(/\s+/).map(w=>w.replace(/[^\p{L}\p{N}'’-]/gu,"")).filter(Boolean);
+function add(text,by){const ws=clean(text).slice(0,S.per);if(!ws.length)return false;
+  ws.forEach(w=>S.words.push({w,by}));S.ti=(S.ti+1)%Turn.list().length;save();SFX.ok();render(true);return true}
+$("sbAdd").addEventListener("click",()=>{if(add($("sbIn").value,cur())){$("sbIn").value=""}else SFX.bad();$("sbIn").focus()});
+$("sbIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("sbAdd").click()}});
+$("sbUndo").addEventListener("click",()=>{if(!S.words.length)return;S.words.pop();const L=Turn.list();S.ti=(S.ti-1+L.length)%L.length;save();render()});
+$("sbSkip").addEventListener("click",()=>{S.ti=(S.ti+1)%Turn.list().length;save();render()});
+const text=()=>{let t=S.words.map(w=>w.w).join(" ");return t?t.charAt(0).toUpperCase()+t.slice(1):""};
+$("sbRead").addEventListener("click",()=>speak(text()||"Nothing yet"));
+$("sbDone").addEventListener("click",()=>{const t=text();if(!t)return;const fin=/[.!?]$/.test(t)?t:t+".";S.hist.push(fin);S.words=[];save();SFX.win();Confetti.go();speak(fin);render()});
+$("sbPer").addEventListener("change",e=>{S.per=+e.target.value;save();render()});
+$("sbStarter").addEventListener("click",()=>{const s=STARTERS[rnd(STARTERS.length)];S.words=s.split(" ").map(w=>({w,by:0}));save();SFX.flip();render(true)});
+$("sbNew").addEventListener("click",()=>{S={words:[],ti:0,per:S.per,hist:[]};save();render()});
+micButton($("sbMic"),$("sbLive"),{partial:t=>{$("sbLive").textContent=t?"Hearing: "+t:"Listening… speak now"},final:t=>{const who=cur();if(add(t,who)){$("sbHeard").hidden=false;$("sbHeard").textContent="Heard: “"+t+"”"}$("sbLive").textContent="Listening… next player!"}});
+Phones.onSay((num,t)=>{if(Hub.cur!=="sentence")return;$("sbHeard").hidden=false;$("sbHeard").textContent=Phones.name(num)+" said: “"+t+"”";
+  if(num===cur())add(t,num)});
+Phones.onChange(()=>{if(Hub.cur==="sentence")render()});Seats.subs.push(()=>render());
+Hub.views.sentence=n=>{const t=text();return n===cur()?{title:"Sentence builder",turn:true,input:true,prompt:"Your turn! Add "+(S.per===1?"ONE word":"up to "+S.per+" words")+(t?" to: “"+t+" …”":". You start the sentence!")}:{title:"Sentence builder",info:(t?"“"+t+" …”":"Waiting for the first word…"),sub:Phones.name(cur())+" is next"}};
+render();
+}
+</script>
+
+<script>
+// ===================== MEMORY CHAIN =====================
+{
+const THEMES=[["I went to the supermarket and I bought","supermarket"],["I packed my suitcase and I took","suitcase"],["I went to the zoo and I saw","zoo"],["For the holidays I got","holidays"],["In my fridge there is","fridge"],["At college I need","college"]];
+const AB="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+let S=store.get("memChain",{theme:0,alpha:true,items:[],ti:0,out:[],hide:true,hist:[]});if(!Array.isArray(S.out))S.out=[];
+const save=()=>store.set("memChain",S);
+$("mcTheme").innerHTML=THEMES.map((t,i)=>'<option value="'+i+'">'+esc(t[0])+'…</option>').join("");
+const alive=()=>Turn.list().filter(n=>!S.out.includes(n));
+const cur=()=>{const L=alive();return L.length?L[S.ti%L.length]:null};
+const nextL=()=>AB[S.items.length%26];
+const opener=()=>THEMES[S.theme][0];
+const listText=()=>S.items.length?(S.items.length===1?S.items[0]:S.items.slice(0,-1).join(", ")+" and "+S.items[S.items.length-1]):"";
+function render(){const L=alive();if(S.ti>=L.length)S.ti=0;const c=cur();
+  $("mcTurn").textContent=c==null?"Everyone is out! Press New game":Turn.label(c)+"'s turn";
+  $("mcOpener").textContent=opener()+"…";$("mcLetter").hidden=!S.alpha;$("mcLetter").innerHTML=nextL()+"<small>next</small>";
+  $("mcCount").textContent=S.items.length+" item"+(S.items.length===1?"":"s")+" so far";
+  $("mcItems").classList.toggle("hide",S.hide);
+  $("mcItems").innerHTML=S.items.map((t,i)=>'<span><i>'+(i+1)+'</i>'+esc(t)+'</span>').join("");
+  $("mcPeek").innerHTML=S.hide?'<i class="fa-solid fa-eye"></i> Peek at list':'<i class="fa-solid fa-eye-slash"></i> Hide list';
+  $("mcTheme").value=String(S.theme);$("mcAlpha").checked=S.alpha;$("mcUndo").disabled=!S.hist.length;
+  $("mcIn").placeholder=S.alpha?"Type their new item (starts with "+nextL()+")":"Type their new item";
+  $("mcSeats").innerHTML=Turn.list().map(n=>'<span class="'+(S.out.includes(n)?"out":n===c?"now":"")+'">'+esc(Turn.label(n))+'</span>').join("");
+  Phones.push()}
+const snap=()=>JSON.stringify({items:S.items,ti:S.ti,out:S.out});
+function addItem(item){item=item.trim().replace(/\s+/g," ").slice(0,40);if(!item)return false;
+  S.hist.push(snap());S.items.push(item);S.ti=(S.ti+1)%Math.max(1,alive().length);save();SFX.ok();render();return true}
+function knockOut(){const c=cur();if(c==null)return;S.hist.push(snap());S.out.push(c);const L=alive();if(L.length)S.ti=S.ti%L.length;save();SFX.buzz();render();
+  if(alive().length===1){$("mcCheck").hidden=false;$("mcCheck").innerHTML='<span class="ok">'+esc(Turn.label(alive()[0]))+' wins with '+S.items.length+' items!</span>';SFX.win();Confetti.go()}}
+$("mcYes").addEventListener("click",()=>{const v=$("mcIn").value;if(!v.trim()){$("mcIn").focus();SFX.bad();return}
+  if(S.alpha&&v.trim()[0].toUpperCase()!==nextL()&&!confirmLetter){$("mcCheck").hidden=false;$("mcCheck").innerHTML='<span class="no">“'+esc(v)+'” does not start with '+nextL()+'.</span> Press Remembered again to accept it anyway.';confirmLetter=true;return}
+  confirmLetter=false;if(addItem(v)){$("mcIn").value="";$("mcCheck").hidden=true}});
+let confirmLetter=false;$("mcIn").addEventListener("input",()=>{confirmLetter=false});
+$("mcIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("mcYes").click()}});
+$("mcNo").addEventListener("click",()=>{knockOut();$("mcCheck").hidden=true});
+$("mcPeek").addEventListener("click",()=>{S.hide=!S.hide;save();render()});
+$("mcRead").addEventListener("click",()=>speak(S.items.length?opener()+" "+listText()+".":opener()+"…"));
+$("mcUndo").addEventListener("click",()=>{const h=S.hist.pop();if(!h)return;Object.assign(S,JSON.parse(h));save();$("mcCheck").hidden=true;render()});
+$("mcTheme").addEventListener("change",e=>{S.theme=+e.target.value;save();render()});
+$("mcAlpha").addEventListener("change",e=>{S.alpha=e.target.checked;save();render()});
+$("mcNew").addEventListener("click",()=>{S={theme:S.theme,alpha:S.alpha,items:[],ti:0,out:[],hide:true,hist:[]};save();$("mcCheck").hidden=true;render()});
+// automatic check of a spoken answer
+const FILL=new Set("a an and some the i also then um er erm uh my of".split(" "));
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9' ]+/g," ").split(/\s+/).filter(Boolean);
+const vars=w=>{const s=new Set([w]);if(w.endsWith("'s"))s.add(w.slice(0,-2));if(w.endsWith("ies"))s.add(w.slice(0,-3)+"y");if(w.endsWith("es"))s.add(w.slice(0,-2));if(w.endsWith("s"))s.add(w.slice(0,-1));return s};
+const same=(a,b)=>{const B=vars(b);for(const x of vars(a))if(B.has(x))return true;return false};
+const CONN=new Set(["and","a","an","some"]);
+function check(text){const T=norm(text);let pos=0;const missing=[];
+  const openW=norm(opener());
+  for(const it of S.items){const iw=norm(it),key=iw.filter(w=>!FILL.has(w));const k=key[key.length-1]||iw[iw.length-1]||"";
+    let at=-1;for(let i=pos;i<T.length;i++)if(same(T[i],k)){at=i;break}
+    if(at<0){at=T.findIndex(w=>same(w,k));if(at<0){missing.push(it);continue}}
+    pos=Math.max(pos,at+1)}
+  const rest=T.slice(pos);let cut=-1;rest.forEach((w,i)=>{if(CONN.has(w))cut=i});
+  const keep=w=>!FILL.has(w)&&!(S.items.length===0&&openW.some(o=>same(o,w)));
+  let seg=rest.slice(cut+1).filter(keep);if(!seg.length)seg=rest.filter(keep);
+  const newItem=seg.slice(-3).join(" ");return{missing,newItem}}
+function spoken(num,t,label){const r=check(t);const box=$("mcCheck");box.hidden=false;
+  const letterOk=!S.alpha||(r.newItem&&r.newItem[0].toUpperCase()===nextL());
+  let h='<div>'+esc(label)+' said: “'+esc(t)+'”</div>';
+  h+=r.missing.length?'<div class="no">Missed: '+r.missing.map(esc).join(", ")+'</div>':(S.items.length?'<div class="ok">Remembered all '+S.items.length+' item'+(S.items.length===1?'':'s')+'!</div>':'');
+  h+=r.newItem?'<div>New item: <b>'+esc(r.newItem)+'</b>'+(letterOk?'':' <span class="no">(should start with '+nextL()+')</span>')+'</div>':'<div class="no">No new item heard.</div>';
+  box.innerHTML=h;$("mcIn").value=r.newItem||"";
+  if(!r.missing.length&&r.newItem&&letterOk){addItem(r.newItem);$("mcIn").value=""}else SFX.bad()}
+Phones.onSay((num,t)=>{if(Hub.cur!=="memory"||num!==cur())return;spoken(num,t,Phones.name(num))});
+let heardBuf="",heardT=0;
+micButton($("mcMic"),$("mcLive"),{partial:t=>{$("mcLive").textContent="Hearing: "+(heardBuf?heardBuf+" ":"")+t},
+  final:t=>{heardBuf=(heardBuf?heardBuf+" ":"")+t;$("mcLive").textContent="Hearing: "+heardBuf;clearTimeout(heardT);
+    heardT=setTimeout(()=>{const c=cur();if(c!=null&&heardBuf){spoken(c,heardBuf,Turn.label(c));heardBuf="";$("mcLive").textContent="Listening… next player!"}},1800)},
+  end:()=>{clearTimeout(heardT);const c=cur();if(c!=null&&heardBuf)spoken(c,heardBuf,Turn.label(c));heardBuf=""}});
+Phones.onChange(()=>{if(Hub.cur==="memory")render()});Seats.subs.push(()=>render());
+Hub.views.memory=n=>{const c=cur();if(S.out.includes(n))return{title:"Memory chain",info:"You're out this round – keep listening and check their lists!"};
+  return n===c?{title:"Memory chain",turn:true,input:true,prompt:"Your turn! Say: “"+opener()+(S.items.length?" "+"…the whole list…":"")+"” and add ONE new item"+(S.alpha?" beginning with "+nextL():"")+"."}:{title:"Memory chain",info:S.items.length+" items so far"+(S.alpha?" · next letter "+nextL():""),sub:(c==null?"":Phones.name(c)+" is next")}};
+render();
+}
+</script>
+
+<script>
+// ===================== CARD GAMES =====================
+const DECKS={
+charades:{
+ "Actions":["brushing your teeth","riding a bike","swimming","cooking pasta","taking a selfie","playing the guitar","driving a car","fishing","painting a wall","walking a dog","washing up","ironing clothes","playing football","typing on a laptop","climbing a ladder","surfing","juggling","skipping","putting on make-up","eating spaghetti"],
+ "Jobs":["chef","firefighter","doctor","teacher","footballer","hairdresser","police officer","builder","pilot","dentist","mechanic","farmer","DJ","photographer","plumber","nurse","waiter","astronaut","electrician","lifeguard"],
+ "Animals":["elephant","monkey","kangaroo","penguin","snake","giraffe","chicken","crab","frog","lion","bee","horse","rabbit","shark","cat","dog","duck","gorilla","octopus","flamingo"],
+ "Films and TV":["Titanic","Frozen","Spider-Man","Harry Potter","The Lion King","Jaws","Home Alone","Shrek","Toy Story","Finding Nemo","Star Wars","Mr Bean","The Simpsons","Jurassic Park","Batman","Elf","Paddington","Peppa Pig","Strictly Come Dancing","SpongeBob"],
+ "Sports":["tennis","boxing","golf","basketball","skiing","bowling","cricket","archery","gymnastics","weightlifting","rowing","darts","snooker","ice skating","karate","horse riding","cycling","high jump","table tennis","rugby"],
+ "Winter and holidays":["building a snowman","wrapping a present","decorating a tree","snowball fight","sledging","eating a mince pie","carol singing","pulling a cracker","writing a card","putting on a scarf","watching fireworks","New Year countdown","drinking hot chocolate","shovelling snow","lighting candles","opening presents","ice skating","catching snowflakes","hanging stockings","dancing at a party"]},
+describe:{
+ "Everyday":[["phone",["call","mobile","text","screen"]],["money",["cash","pay","pound","bank"]],["birthday",["cake","party","age","present"]],["bus",["drive","travel","stop","seat"]],["sleep",["bed","night","tired","dream"]],["rain",["wet","weather","umbrella","water"]],["coffee",["drink","cup","hot","caffeine"]],["fire",["hot","burn","flame","smoke"]],["shopping",["buy","shop","money","clothes"]],["kitchen",["cook","room","food","oven"]]],
+ "College and work":[["teacher",["school","class","learn","student"]],["homework",["school","teacher","work","home"]],["exam",["test","grade","revise","pass"]],["job",["work","money","boss","pay"]],["library",["books","read","quiet","borrow"]],["calculator",["maths","numbers","add","sum"]],["interview",["job","questions","nervous","meet"]],["timetable",["lessons","time","week","schedule"]],["apprenticeship",["job","learn","work","college"]],["uniform",["clothes","wear","school","same"]]],
+ "Food":[["pizza",["cheese","Italy","slice","food"]],["chocolate",["sweet","brown","eat","bar"]],["burger",["meat","bun","McDonald's","beef"]],["banana",["yellow","fruit","monkey","peel"]],["chips",["potato","fried","fish","salt"]],["sandwich",["bread","lunch","filling","ham"]],["ice cream",["cold","cone","sweet","summer"]],["curry",["spicy","rice","Indian","hot"]],["egg",["chicken","yolk","breakfast","boil"]],["cake",["birthday","bake","sweet","slice"]]],
+ "Fun and free time":[["football",["ball","kick","goal","sport"]],["music",["song","listen","band","sing"]],["TikTok",["video","app","dance","social"]],["Netflix",["watch","films","stream","TV"]],["holiday",["travel","summer","beach","break"]],["gym",["exercise","weights","fit","workout"]],["video game",["play","console","controller","PlayStation"]],["cinema",["film","watch","popcorn","screen"]],["party",["dance","music","friends","celebrate"]],["beach",["sand","sea","sun","holiday"]]],
+ "Places and people":[["London",["capital","city","England","Big Ben"]],["doctor",["hospital","ill","medicine","nurse"]],["hairdresser",["hair","cut","salon","style"]],["airport",["plane","fly","holiday","passport"]],["hospital",["doctor","nurse","ill","ambulance"]],["police",["crime","officer","arrest","car"]],["supermarket",["shop","food","buy","Tesco"]],["farmer",["animals","cows","field","tractor"]],["Santa",["Christmas","presents","beard","red"]],["snowman",["snow","winter","carrot","build"]]]}};
+function cardGame(id,{title,verb,banned,stageColor}){
+  const sec=$("g-"+id),decks=DECKS[id],cats=Object.keys(decks);
+  sec.innerHTML='<div class="main"><div class="stage"><div class="turn" data-r="who"></div><div class="card cover" data-r="card"></div><div data-r="timer"></div>'+
+   '<div class="row" style="justify-content:center"><button type="button" class="btn green" data-a="got"><i class="fa-solid fa-check"></i> Got it!</button>'+(banned?'<button type="button" class="btn red" data-a="buzz"><i class="fa-solid fa-ban"></i> Said a banned word</button>':'')+'<button type="button" class="btn" data-a="skip" style="background:#fff;color:#141414"><i class="fa-solid fa-forward"></i> Skip</button><button type="button" class="btn" data-a="show" style="background:#fff;color:#141414"></button></div></div>'+
+   '<div class="panel"><div class="box"><h2>How to play</h2><p style="margin:0">'+(banned?'Describe the word to your team without saying it or any of the <b>banned words</b>. No rhymes, no spelling, no “sounds like”.':'Act out the word for your team. <b>No talking</b>, no pointing at things, no mouthing words!')+' With phones connected, only the player whose turn it is sees the card on their phone.</p></div>'+
+   '<div class="box"><h2>Category</h2><select data-r="cat" aria-label="Category"><option value="all">All categories</option>'+cats.map(c=>'<option>'+esc(c)+'</option>').join("")+'</select>'+
+   '<div class="row" style="margin-top:10px"><button type="button" class="btn" data-a="nextteam"><i class="fa-solid fa-people-group"></i> Next team\'s turn</button></div></div>'+
+   '<div class="box"><h2>Scores</h2><div data-r="teams"></div></div></div></div>';
+  const R=k=>sec.querySelector('[data-r="'+k+'"]');
+  let S=store.get("cg_"+id,{cat:"all",card:null,shown:false,used:[],actor:0});
+  const save=()=>store.set("cg_"+id,S);
+  const teams=makeTeams(R("teams"),"cgT_"+id,()=>render());
+  const timer=makeTimer(R("timer"),{secs:60,presets:[30,60,90],tickLast:10,onEnd:()=>{S.shown=false;save();render()}});
+  const pool=()=>{const out=[];(S.cat==="all"?cats:[S.cat]).forEach(c=>decks[c].forEach(x=>out.push([c,x])));return out};
+  const actor=()=>{const L=Phones.online();return L.length?L[S.actor%L.length].num:null};
+  function draw(){let P=pool().filter(([c,x])=>!S.used.includes(c+"|"+(banned?x[0]:x)));if(!P.length){S.used=[];P=pool()}
+    const [c,x]=P[rnd(P.length)];S.card={c,w:banned?x[0]:x,ban:banned?x[1]:null};S.used.push(c+"|"+S.card.w);save();SFX.flip()}
+  function render(){const T=teams.get(),a=actor();
+    R("who").textContent=T.names[T.cur]+(a!=null?" · "+Phones.name(a)+" is "+verb:"'s turn");
+    const card=R("card"),phones=Phones.online().length>0;
+    if(!S.card){card.className="card cover";card.innerHTML='<div class="w">Press <i>Show card</i> to start</div>'}
+    else if(S.shown&&!phones){card.className="card";card.innerHTML='<div class="cat">'+esc(S.card.c)+'</div><div class="w">'+esc(S.card.w)+'</div>'+(S.card.ban?'<div class="ban">'+S.card.ban.map(b=>'<span>'+esc(b)+'</span>').join("")+'</div>':'')}
+    else{card.className="card cover";card.innerHTML=phones?'<div class="cat">'+esc(S.card.c)+'</div><div class="w">The card is on '+esc(Phones.name(a))+'\'s phone</div>':'<div class="cat">'+esc(S.card.c)+'</div><div class="w">Card hidden</div><div>Only the '+(banned?'describer':'actor')+' should look!</div>'}
+    sec.querySelector('[data-a="show"]').innerHTML=!S.card?'<i class="fa-solid fa-eye"></i> Show card':S.shown?'<i class="fa-solid fa-eye-slash"></i> Hide card':'<i class="fa-solid fa-eye"></i> Show card';
+    R("cat").value=S.cat;if(Hub.cur===id)Phones.push()}
+  sec.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+    if(a==="show"){if(!S.card)draw();S.shown=!S.shown||!S.card;if(S.shown&&!timer.running())timer.start()}
+    else if(a==="got"){if(!S.card)return;teams.add(teams.get().cur);SFX.ok();draw();S.shown=true}
+    else if(a==="buzz"){if(!S.card)return;SFX.buzz();draw();S.shown=true}
+    else if(a==="skip"){draw();S.shown=true}
+    else if(a==="nextteam"){teams.next();S.actor++;S.card=null;S.shown=false;timer.reset()}
+    save();render()});
+  R("cat").addEventListener("change",e=>{S.cat=e.target.value;S.used=[];S.card=null;S.shown=false;save();render()});
+  Phones.onChange(()=>{if(Hub.cur===id)render()});
+  Hub.views[id]=n=>{const a=actor();if(n===a&&S.card&&S.shown)return{title,turn:true,secret:{cat:S.card.c,w:S.card.w,ban:S.card.ban,tip:banned?"Describe it – don't say these words!":"Act it out – no talking!"}};
+    if(n===a)return{title,turn:true,info:"You're up next! Get ready…",sub:"The card will appear here"};
+    return{title,info:a!=null?Phones.name(a)+" is "+verb+" – shout your guesses!":"Watch and guess!"}};
+  render();
+}
+cardGame("charades",{title:"Charades",verb:"acting",banned:false});
+cardGame("describe",{title:"Describe it",verb:"describing",banned:true});
+</script>
+
+<script>
+// ===================== JUST A MINUTE =====================
+{
+const TOPICS=["My dream job","The best day of my life","Why weekends are great","My favourite food","A place I'd love to visit","Mobile phones","Winter","The perfect sandwich","If I won the lottery","My favourite film","Football","Social media","Pets","Music I love","My hometown","Superpowers","Breakfast","Learning to drive","Video games","Rainy days","My role model","The future","Shopping","Sleep","Money","Robots","Chocolate","Friends","College life","Exams","Animals","Holidays","Fast food","Cooking","The internet","Time travel","Summer","Sport","Birthdays","Trainers","Netflix","My morning routine","Aylesbury","The best invention ever","Dogs or cats","Fashion","Snow","Saving money"];
+let S=store.get("jam",{t:null,used:[]});const save=()=>store.set("jam",S);
+const timer=makeTimer($("jmTimer"),{secs:60,presets:[30,45,60],tickLast:5});
+makeTeams($("jmTeams"),"jamT");
+const show=()=>{$("jmTopic").textContent=S.t||"Press New topic";Phones.push()};
+$("jmNew").addEventListener("click",()=>{let P=TOPICS.filter(t=>!S.used.includes(t));if(!P.length){S.used=[];P=TOPICS}S.t=P[rnd(P.length)];S.used.push(S.t);save();timer.reset();SFX.flip();show()});
+$("jmBuzz").addEventListener("click",()=>{timer.stop();SFX.buzz()});
+Hub.views.minute=()=>({title:"Just a Minute",info:S.t?"Topic: "+S.t:"Look at the board!",sub:"Listen for hesitation, repetition or deviation!"});
+show();
+}
+</script>
+
+<script>
+// ===================== COUNTDOWN =====================
+{
+let S=store.get("cdown",{big:1,nums:[],target:null});const save=()=>store.set("cdown",S);
+$("cdBig").innerHTML=[0,1,2,3,4].map(n=>'<button type="button" class="btn" data-n="'+n+'">'+n+'</button>').join("");
+makeTeams($("cdTeams"),"cdT");
+const timer=makeTimer($("cdTimer"),{secs:30,presets:[30,45,60],tickAll:true,tickLast:5});
+function render(){$("cdBig").querySelectorAll("button").forEach(b=>{const on=+b.dataset.n===S.big;b.style.background=on?"var(--ink)":"";b.style.color=on?"var(--bg)":"";b.setAttribute("aria-pressed",on)});
+  $("cdTarget").textContent=S.target==null?"000":S.target;
+  $("cdNums").innerHTML=Array.from({length:6},(_,i)=>S.nums[i]!=null?'<span>'+S.nums[i]+'</span>':'<span class="blank"></span>').join("");Phones.push()}
+$("cdBig").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(b){S.big=+b.dataset.n;save();render()}});
+let anim=0;
+$("cdGo").addEventListener("click",()=>{clearInterval(anim);timer.reset();$("cdSol").hidden=true;
+  const big=shuffle([25,50,75,100]).slice(0,S.big),smallPool=shuffle([1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10]);
+  const final=[...big,...smallPool.slice(0,6-S.big)];S.nums=[];S.target=null;render();let k=0;
+  const step=()=>{if(k<6){S.nums.push(final[k++]);SFX.flip();render();return}
+    clearInterval(anim);let spins=0;const tgt=101+rnd(899);
+    anim=setInterval(()=>{if(++spins>18){clearInterval(anim);S.target=tgt;save();render();SFX.ok();timer.start();return}$("cdTarget").textContent=101+rnd(899);SFX.tick()},60)};
+  anim=setInterval(step,reduce?60:380)});
+function solve(nums,target){let best=null;const seen=new Set();
+  function rec(items){for(const it of items){const d=Math.abs(it.v-target);if(!best||d<best.d||(d===best.d&&it.e.length<best.e.length))best={d,v:it.v,e:it.e,steps:it.s};if(best.d===0&&best.steps.length<=3)return true}
+    if(items.length<2)return false;const key=items.map(x=>x.v).sort((a,b)=>a-b).join(",");if(seen.has(key))return false;seen.add(key);
+    for(let i=0;i<items.length;i++)for(let j=0;j<items.length;j++){if(i===j)continue;const a=items[i],b=items[j];const rest=items.filter((_,k)=>k!==i&&k!==j);
+      const ops=[];if(i<j){ops.push([a.v+b.v,"+"]);ops.push([a.v*b.v,"×"])}if(a.v>b.v)ops.push([a.v-b.v,"−"]);if(b.v>1&&a.v%b.v===0)ops.push([a.v/b.v,"÷"]);
+      for(const [v,o] of ops){if((o==="×"&&(a.v===1||b.v===1)))continue;const st=a.v+" "+o+" "+b.v+" = "+v;if(rec([...rest,{v,e:"("+a.e+o+b.e+")",s:[...a.s,...b.s,st]}]))return true}}
+    return false}
+  rec(nums.map(n=>({v:n,e:String(n),s:[]})));return best}
+$("cdShow").addEventListener("click",()=>{if(S.target==null||S.nums.length<6)return;const b=solve(S.nums,S.target);const el=$("cdSol");el.hidden=false;
+  el.innerHTML=(b.d===0?'<b>Exact solution:</b>':'<b>Closest: '+b.v+'</b> ('+b.d+' away)')+'<br>'+(b.steps.length?b.steps.map(esc).join("<br>"):esc(String(b.v)))});
+Hub.views.countdown=()=>({title:"Countdown",info:S.target!=null?"Target "+S.target+" · numbers "+S.nums.join(", "):"Look at the board!",sub:"Work it out on paper!"});
+render();
+}
+</script>
+
+<script>
+// ===================== CONFETTI + START =====================
+const Confetti=(()=>{const c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:40";document.body.appendChild(c);let raf=0;
+  const stop=()=>{cancelAnimationFrame(raf);c.getContext("2d").clearRect(0,0,c.width,c.height)};
+  return{go(){if(reduce)return;const x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const cols=["#8FCDEC","#F4D35E","#F491B4","#7BB342","#BB4430"];
+    const P=Array.from({length:150},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,v:2+Math.random()*4,s:6+Math.random()*8,a:Math.random()*6,w:(Math.random()-.5)*.2,c:cols[rnd(5)]}));
+    let t=0;cancelAnimationFrame(raf);const step=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.a+=p.w;p.x+=Math.sin(p.a)*1.5;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++t<240)raf=requestAnimationFrame(step);else stop()};step()},stop}})();
+if(!JOIN)Hub.show(location.hash.slice(1)||store.get("hubGame","weaver"));
+</script>
+
+<script>
+// ===================== PHONE CLIENT =====================
+if(JOIN){
+  document.querySelector(".hub").hidden=true;$("phoneApp").hidden=false;document.title="Join the game";
+  let token=store.get("pgToken",null);if(!token){token=Math.random().toString(36).slice(2)+Date.now().toString(36);store.set("pgToken",token)}
+  $("pName").value=store.get("pgName","");
+  let peer=null,conn=null,retryT=0,num=null;
+  const conState=t=>{$("pConn").textContent=t};
+  function connect(){clearTimeout(retryT);if(!peer||peer.destroyed)return;
+    conState("Connecting to the board…");
+    conn=peer.connect(JOIN,{reliable:true});
+    conn.on("open",()=>{conState("Connected");conn.send({t:"hello",token,name:$("pName").value.trim()})});
+    conn.on("data",onData);
+    conn.on("close",()=>{conState("Lost connection – retrying…");retryT=setTimeout(connect,3000)});
+    conn.on("error",()=>{retryT=setTimeout(connect,3000)})}
+  if(typeof Peer==="undefined"){conState("Could not load. Check your internet and reload.")}
+  else{peer=new Peer();peer.on("open",connect);
+    peer.on("error",e=>{if(e&&e.type==="peer-unavailable"){conState("Board not found. Ask your teacher to open the QR code again.");retryT=setTimeout(connect,4000)}else{conState("Connection problem – retrying…");retryT=setTimeout(connect,4000)}});
+    peer.on("disconnected",()=>{setTimeout(()=>{try{peer.reconnect()}catch(e){}},2000)})}
+  $("pName").addEventListener("change",()=>{const n=$("pName").value.trim().slice(0,20);store.set("pgName",n);if(conn&&conn.open)conn.send({t:"name",name:n})});
+  let lastTurn=false;
+  function onData(m){if(!m||typeof m!=="object")return;
+    if(m.t==="welcome"){num=m.num;$("pNum").textContent=num;$("pTitle").textContent="You are player "+num;SFX.join();return}
+    if(m.t==="bye"){$("pStat").textContent="The teacher removed you from the game. Reload to join again.";try{conn.close()}catch(e){}clearTimeout(retryT);peer.destroy();return}
+    if(m.t!=="view")return;
+    if(m.num){num=m.num;$("pNum").textContent=num}
+    const st=$("pStat");st.className="pstat"+(m.turn?" go":"");
+    st.innerHTML=(m.title?'<div style="font-weight:600;opacity:.7">'+esc(m.title)+'</div>':'')+(m.turn&&!m.secret?'<h2>Your turn!</h2>':'')+'<div>'+esc(m.prompt||m.info||"")+'</div>'+(m.sub?'<div style="opacity:.7;margin-top:6px">'+esc(m.sub)+'</div>':'');
+    const sc=$("pSecret");sc.hidden=!m.secret;
+    if(m.secret)sc.innerHTML='<div style="opacity:.7;font-weight:600">'+esc(m.secret.cat||"")+'</div><div class="w">'+esc(m.secret.w)+'</div>'+(m.secret.ban?'<div style="margin-top:8px">'+m.secret.ban.map(b=>'<span style="display:inline-block;margin:3px;background:#fde2de;color:#8a1f10;border-radius:999px;padding:2px 12px;text-decoration:line-through;font-weight:600">'+esc(b)+'</span>').join("")+'</div>':'')+'<div style="margin-top:8px;font-weight:600">'+esc(m.secret.tip||"")+'</div>';
+    $("pInput").hidden=!m.input;
+    if(m.turn&&!lastTurn){SFX.join();try{navigator.userActivation&&navigator.userActivation.hasBeenActive&&navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+    lastTurn=!!m.turn}
+  // speech
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,listening=false;
+  if(!SR){$("pMic").hidden=true;$("pMicNote").textContent="Tap the box, then use the 🎤 microphone key on your keyboard to speak – or type."}
+  $("pMic").addEventListener("click",()=>{if(!SR)return;if(listening){rec&&rec.stop();return}
+    rec=new SR();rec.lang="en-GB";rec.interimResults=true;rec.continuous=false;const base=$("pText").value.trim();
+    rec.onresult=e=>{let t="";for(const r of e.results)t+=r[0].transcript;$("pText").value=(base?base+" ":"")+t.trim()};
+    rec.onstart=()=>{listening=true;$("pMic").classList.add("on");$("pMicNote").textContent="Listening… tap again to stop"};
+    rec.onend=()=>{listening=false;$("pMic").classList.remove("on");$("pMicNote").textContent="Check it, then press Send"};
+    rec.onerror=e=>{listening=false;$("pMic").classList.remove("on");$("pMicNote").textContent=e.error==="not-allowed"?"Microphone blocked – use your keyboard's 🎤 key or type":"Didn't catch that – try again or type"};
+    try{rec.start()}catch(e){}});
+  $("pSend").addEventListener("click",()=>{const t=$("pText").value.trim();if(!t||!conn||!conn.open)return;conn.send({t:"say",text:t.slice(0,300)});$("pText").value="";$("pMicNote").textContent="Sent!";SFX.ok()});
+}
+</script>
+</body>
+</html>
